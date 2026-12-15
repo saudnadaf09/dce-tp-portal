@@ -3,16 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DCE Darbhanga — Training &amp; Placement Cell | Central Student &amp; Drive Recruitment Portal</title>
+  <title>Darbhanga College of Engineering (DCE Darbhanga) — Training &amp; Placement (TPO) Cell | Central Student &amp; Drive Recruitment Portal</title>
+  <!-- Tailwind CSS CDN for responsive mobile, tablet, and desktop layouts -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
+      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.15);
     }
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
@@ -32,8 +42,10 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #64748b;
     }
+    /* Custom accessible checkbox styling */
     .cb-modern {
       appearance: none;
+      -webkit-appearance: none;
       width: 1.15rem;
       height: 1.15rem;
       border: 1.75px solid #cbd5e1;
@@ -69,123 +81,131 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-[#f1f5f9] text-slate-900">
 
   <!-- ===================================================================== -->
-  <!-- TOP INSTITUTIONAL BANNER, HEADER & NAVIGATION                        -->
+  <!-- TOP DEPARTMENT & VOLUNTEER ATTRIBUTION STRIP                          -->
   <!-- ===================================================================== -->
-  <div class="bg-[#081120] text-amber-200/95 border-b border-amber-400/20 text-[11px]">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold tracking-wide uppercase text-[10px] border border-amber-400/30">
-          DSTTE • Govt. of Bihar
+  <div class="w-full bg-[#060d18] text-amber-200 border-b border-amber-400/20 text-[11px]">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 min-w-0">
+        <span class="inline-flex items-center self-start px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold tracking-wide uppercase text-[10px] border border-amber-400/30 shrink-0">
+          DSTTE • GOVT. OF BIHAR
         </span>
-        <span class="font-medium text-slate-200">
-          Department of Science &amp; Technology, Govt. of Bihar • Darbhanga College of Engineering (DCE Darbhanga)
+        <span class="font-medium text-slate-200 leading-snug break-words">
+          Department of Science, Technology &amp; Technical Education, Govt. of Bihar • Darbhanga College of Engineering (DCE Darbhanga)
         </span>
       </div>
-      <div class="text-slate-300 font-medium">
+      <div class="text-slate-300 font-medium leading-snug break-words sm:text-right shrink-0">
         Compiled &amp; Managed by: <strong class="text-amber-300">Saud Nadaf</strong> — Volunteer, Training &amp; Placement Cell (TPO Cell)
       </div>
     </div>
   </div>
 
-  <header class="bg-gradient-to-r from-[#0f172a] via-[#132238] to-[#0f172a] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
-        <!-- Brand & Institutional Identity -->
-        <div class="flex items-start sm:items-center gap-3.5">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-[#1d4ed8] p-[1.5px] shadow-md shrink-0">
+  <!-- ===================================================================== -->
+  <!-- STICKY INSTITUTIONAL HEADER, NAVIGATION & RBAC / SYNC BAR             -->
+  <!-- ===================================================================== -->
+  <header class="w-full bg-gradient-to-r from-[#0f172a] via-[#132238] to-[#0f172a] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-3 space-y-3">
+      <!-- Top Row: Institutional Emblem, Title & Status Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-[#1d4ed8] p-[1.5px] shadow-md shrink-0">
             <div class="w-full h-full rounded-[10px] bg-[#0f172a] flex items-center justify-center">
-              <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
               </svg>
             </div>
           </div>
-          <div>
+
+          <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-white">
+              <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-white leading-snug">
                 Darbhanga College of Engineering (DCE Darbhanga)
               </h1>
-              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-amber-400/20 text-amber-200 border border-amber-400/40">
-                Training &amp; Placement (TPO) Cell
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-amber-400/20 text-amber-200 border border-amber-400/40 shrink-0">
+                TRAINING &amp; PLACEMENT (TPO) CELL
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
-              Central Student Placement &amp; Drive Recruitment Portal • Volunteer Lead: <span class="text-white font-semibold">Saud Nadaf</span> (T&amp;P Cell, DCE Darbhanga)
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-snug">
+              Central Student Placement &amp; Drive Recruitment Portal • Volunteer Lead: <strong class="text-white font-semibold">Saud Nadaf</strong> (B.Tech CSE Cyber Security • T&amp;P Cell, DCE Darbhanga)
             </p>
           </div>
         </div>
 
-        <!-- Primary Navigation Tabs + RBAC Role Gate -->
-        <div class="flex items-center gap-2 flex-wrap justify-between sm:justify-end">
-          <nav class="inline-flex rounded-xl bg-slate-800/95 p-1 border border-slate-700/80 overflow-x-auto max-w-full" role="tablist">
-            <button id="navTab1" type="button" role="tab" data-tab="1"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer bg-[#1d4ed8] text-white shadow-xs">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              <span>1. Student Drive Form &amp; My Status</span>
-            </button>
-
-            <button id="navTab2" type="button" role="tab" data-tab="2"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer text-slate-300 hover:text-white">
-              <svg id="lockIconTab2" class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              <span>2. Drive Shortlisting &amp; Export</span>
-            </button>
-
-            <button id="navTab3" type="button" role="tab" data-tab="3"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer text-slate-300 hover:text-white">
-              <svg id="lockIconTab3" class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              <span>3. Volunteer Audit &amp; Analytics</span>
-            </button>
-          </nav>
-
-          <!-- RBAC Role Badge / Admin Unlock Trigger -->
+        <!-- Mode Pill + Sync Pill + Quick Lock/Unlock Action -->
+        <div class="flex items-center gap-2 flex-wrap">
           <button id="btnRoleGateTrigger" type="button"
-            class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/50 transition flex items-center gap-2 cursor-pointer shrink-0">
-            <span id="roleStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            class="px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 active:bg-amber-500/40 text-amber-200 border border-amber-400/50 transition flex items-center gap-2 cursor-pointer">
+            <span id="roleStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
             <span id="roleStatusLabel">Student View (Restricted)</span>
           </button>
 
-          <!-- Cloud Sync / Firebase Setup Trigger (Admin Controlled) -->
           <button id="btnOpenCloudModal" type="button"
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 transition flex items-center gap-2 cursor-pointer shrink-0">
-            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            class="px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 active:bg-slate-600 border border-slate-600 transition flex items-center gap-2 cursor-pointer">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
             <span id="cloudStatusLabel">Local / Instant Mode</span>
+          </button>
+
+          <button id="btnQuickLockStudent" type="button"
+            class="hidden px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 transition cursor-pointer">
+            Lock Student View
           </button>
         </div>
       </div>
+
+      <!-- Bottom Row: Clean Responsive Navigation Tabs -->
+      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80" role="tablist" aria-label="Portal Navigation">
+        <button id="navTab1" type="button" role="tab" data-tab="1"
+          class="px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer bg-[#1d4ed8] text-white shadow-xs">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>1. Student Drive Form &amp; My Status</span>
+        </button>
+
+        <button id="navTab2" type="button" role="tab" data-tab="2"
+          class="px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70">
+          <svg id="lockIconTab2" class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>2. Drive Shortlisting &amp; Export</span>
+        </button>
+
+        <button id="navTab3" type="button" role="tab" data-tab="3"
+          class="px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70">
+          <svg id="lockIconTab3" class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>3. Volunteer Audit &amp; Analytics</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- Floating Toast Notification -->
-  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-[#0f172a] text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs font-medium animate-fade-slide">
-    <span id="toastIndicator" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastText">Action completed</span>
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastNotification" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 bg-[#0f172a] text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs font-medium animate-fade-slide">
+    <span id="toastIndicator" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText" class="leading-snug">Action completed</span>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TAB 1: STUDENT REGISTRATION & DRIVE PROFILE SUBMISSION                -->
+  <!-- TAB 1: STUDENT DRIVE PROFILE SUBMISSION & SELF-ONLY ROLL LOOKUP      -->
   <!-- ===================================================================== -->
-  <main id="viewTab1" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main id="viewTab1" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
     <!-- Hero Callout -->
-    <div class="bg-gradient-to-r from-[#0f172a] via-slate-900 to-[#1e3a8a] text-white rounded-2xl p-5 sm:p-6 border border-blue-900/60 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="bg-gradient-to-r from-[#0f172a] via-slate-900 to-[#1e3a8a] text-white rounded-2xl p-4 sm:p-6 border border-blue-900/60 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="space-y-1.5 max-w-3xl">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-200 border border-blue-400/30">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-200 border border-blue-400/30">
             60-Second Student Drive Intake • RBAC Protected
           </span>
-          <span id="studentPrivacyNotice" class="text-xs text-emerald-300 font-medium">
-            Privacy Mode Active: Batch roster &amp; other students' records are hidden.
+          <span class="text-[11px] sm:text-xs text-emerald-300 font-medium">
+            Privacy Mode Active: Batch roster &amp; other students' records remain hidden.
           </span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold tracking-tight">
+        <h2 class="text-base sm:text-xl font-bold tracking-tight leading-snug">
           Submit Your Academic, Resume, LinkedIn, GitHub &amp; Target Company Details
         </h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -194,7 +214,7 @@
       </div>
       <div class="flex flex-wrap gap-2.5 shrink-0">
         <button id="btnHeroAdminAccess" type="button"
-          class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-[#0f172a] hover:bg-blue-50 transition shadow-xs cursor-pointer">
+          class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-[#0f172a] hover:bg-blue-50 active:bg-blue-100 transition shadow-xs cursor-pointer">
           Admin / T&amp;P Control Login
         </button>
       </div>
@@ -202,8 +222,8 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left 8 Cols: Complete Student & Drive Registration Form -->
-      <form id="studentDriveForm" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <form id="studentDriveForm" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden min-w-0">
+        <div class="px-4 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-bold text-slate-900">Student Drive Profile &amp; Application Form</h3>
             <p class="text-[11px] text-slate-500">All fields marked <span class="text-rose-600 font-bold">*</span> are required for recruiter shortlisting</p>
@@ -213,22 +233,22 @@
           </button>
         </div>
 
-        <div class="p-5 sm:p-6 space-y-6 text-xs">
+        <div class="p-4 sm:p-6 space-y-6 text-xs">
           <!-- SECTION A: Academic & Eligibility Details -->
           <div class="space-y-4">
             <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-              <span class="w-5 h-5 rounded-full bg-[#1d4ed8] text-white font-bold text-[11px] flex items-center justify-center">A</span>
+              <span class="w-5 h-5 rounded-full bg-[#1d4ed8] text-white font-bold text-[11px] flex items-center justify-center shrink-0">A</span>
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800">Section A — Academic &amp; Eligibility Details</h4>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Full Name (As per University Records) <span class="text-rose-600">*</span></label>
+                <label for="fName" class="block font-semibold text-slate-700 mb-1">Full Name (As per University Records) <span class="text-rose-600">*</span></label>
                 <input id="fName" name="name" required type="text" placeholder="e.g. Saud Nadaf"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">University Registration / Roll No <span class="text-rose-600">*</span></label>
+                <label for="fRollNo" class="block font-semibold text-slate-700 mb-1">University Registration / Roll No <span class="text-rose-600">*</span></label>
                 <input id="fRollNo" name="rollNo" required type="text" placeholder="e.g. 23105129001"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num" />
               </div>
@@ -236,7 +256,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Branch / Department <span class="text-rose-600">*</span></label>
+                <label for="fBranch" class="block font-semibold text-slate-700 mb-1">Branch / Department <span class="text-rose-600">*</span></label>
                 <select id="fBranch" name="branch" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600">
                   <option value="B.Tech CSE (Cyber Security)">B.Tech CSE (Cyber Security)</option>
                   <option value="B.Tech CSE">B.Tech CSE</option>
@@ -249,7 +269,7 @@
                 </select>
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Batch / Passing Year <span class="text-rose-600">*</span></label>
+                <label for="fBatch" class="block font-semibold text-slate-700 mb-1">Batch / Passing Year <span class="text-rose-600">*</span></label>
                 <select id="fBatch" name="batch" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num">
                   <option value="2027">2027</option>
                   <option value="2026">2026</option>
@@ -258,7 +278,7 @@
                 </select>
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Gender / Category (Optional)</label>
+                <label for="fGender" class="block font-semibold text-slate-700 mb-1">Gender / Category (Optional)</label>
                 <select id="fGender" name="gender" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600">
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -269,22 +289,22 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Current CGPA <span class="text-rose-600">*</span></label>
+                <label for="fCgpa" class="block font-semibold text-slate-700 mb-1">Current CGPA <span class="text-rose-600">*</span></label>
                 <input id="fCgpa" name="cgpa" required type="number" step="0.01" min="0" max="10" placeholder="8.50"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">10th Percentage (%) <span class="text-rose-600">*</span></label>
+                <label for="fTenthPct" class="block font-semibold text-slate-700 mb-1">10th Percentage (%) <span class="text-rose-600">*</span></label>
                 <input id="fTenthPct" name="tenthPct" required type="number" step="0.1" min="0" max="100" placeholder="88.4"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">12th / Diploma (%) <span class="text-rose-600">*</span></label>
+                <label for="fTwelfthPct" class="block font-semibold text-slate-700 mb-1">12th / Diploma (%) <span class="text-rose-600">*</span></label>
                 <input id="fTwelfthPct" name="twelfthPct" required type="number" step="0.1" min="0" max="100" placeholder="86.0"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Active Backlogs <span class="text-rose-600">*</span></label>
+                <label for="fBacklogs" class="block font-semibold text-slate-700 mb-1">Active Backlogs <span class="text-rose-600">*</span></label>
                 <select id="fBacklogs" name="backlogs" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num">
                   <option value="0">0 (No Backlog)</option>
                   <option value="1">1</option>
@@ -298,31 +318,31 @@
           <!-- SECTION B: Contact & Digital Links -->
           <div class="space-y-4 pt-2">
             <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white font-bold text-[11px] flex items-center justify-center">B</span>
+              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">B</span>
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800">Section B — Contact &amp; Digital Links (Essential for Drives)</h4>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">WhatsApp / Mobile Number <span class="text-rose-600">*</span></label>
+                <label for="fPhone" class="block font-semibold text-slate-700 mb-1">WhatsApp / Mobile Number <span class="text-rose-600">*</span></label>
                 <input id="fPhone" name="phone" required type="tel" placeholder="e.g. 9876543210"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 font-mono-num" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">College / Personal Email ID <span class="text-rose-600">*</span></label>
+                <label for="fEmail" class="block font-semibold text-slate-700 mb-1">College / Personal Email ID <span class="text-rose-600">*</span></label>
                 <input id="fEmail" name="email" required type="email" placeholder="student@dcedarbhanga.ac.in"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
               </div>
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">
+              <label for="fResumeUrl" class="block font-semibold text-slate-700 mb-1">
                 Resume Google Drive Link (PDF) <span class="text-rose-600">*</span>
               </label>
               <input id="fResumeUrl" name="resumeUrl" required type="url" placeholder="https://drive.google.com/file/d/..."
                 class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
-              <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 mt-1.5 flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 mt-1.5 flex items-start gap-1.5 leading-snug">
+                <svg class="w-3.5 h-3.5 shrink-0 text-amber-600 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>Ensure link access is set to <strong>"Anyone with the link can view"</strong> so recruiters can open your PDF immediately.</span>
@@ -331,17 +351,17 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">LinkedIn Profile URL <span class="text-rose-600">*</span></label>
+                <label for="fLinkedinUrl" class="block font-semibold text-slate-700 mb-1">LinkedIn Profile URL <span class="text-rose-600">*</span></label>
                 <input id="fLinkedinUrl" name="linkedinUrl" required type="url" placeholder="https://www.linkedin.com/in/..."
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">GitHub Profile URL <span class="text-rose-600">*</span></label>
+                <label for="fGithubUrl" class="block font-semibold text-slate-700 mb-1">GitHub Profile URL <span class="text-rose-600">*</span></label>
                 <input id="fGithubUrl" name="githubUrl" required type="url" placeholder="https://github.com/username"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Portfolio / LeetCode / TryHackMe</label>
+                <label for="fPortfolioUrl" class="block font-semibold text-slate-700 mb-1">Portfolio / LeetCode / TryHackMe</label>
                 <input id="fPortfolioUrl" name="portfolioUrl" type="url" placeholder="https://yourportfolio.dev"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
               </div>
@@ -351,18 +371,18 @@
           <!-- SECTION C: Technical Stack & Target Company / Job Role (Manual Entry) -->
           <div class="space-y-4 pt-2">
             <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-              <span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-bold text-[11px] flex items-center justify-center">C</span>
+              <span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">C</span>
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800">Section C — Technical Stack &amp; Target Company / Job Role (Manual Entry)</h4>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Core Skills &amp; Tech Stack (Comma-Separated) <span class="text-rose-600">*</span></label>
-                <input id="fSkills" name="skills" required type="text" placeholder="e.g. Python, C++, React, Network Security, Burp Suite, SQL"
+                <label for="fSkills" class="block font-semibold text-slate-700 mb-1">Core Skills &amp; Tech Stack (Comma-Separated) <span class="text-rose-600">*</span></label>
+                <input id="fSkills" name="skills" required type="text" placeholder="e.g. Python, Linux, Network Security, Burp Suite, SQL"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Primary Domain <span class="text-rose-600">*</span></label>
+                <label for="fDomain" class="block font-semibold text-slate-700 mb-1">Primary Domain <span class="text-rose-600">*</span></label>
                 <select id="fDomain" name="domain" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600">
                   <option value="Cyber Security / SOC / VAPT">Cyber Security / SOC / VAPT</option>
                   <option value="Software Development (SDE)">Software Development (SDE)</option>
@@ -375,17 +395,17 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Target Company Name (Manual) <span class="text-rose-600">*</span></label>
-                <input id="fCompany" name="company" required type="text" placeholder="e.g. Cisco, TCS, Infosys, Palo Alto, General Pool"
+                <label for="fCompany" class="block font-semibold text-slate-700 mb-1">Target Company Name (Manual) <span class="text-rose-600">*</span></label>
+                <input id="fCompany" name="company" required type="text" placeholder="e.g. Palo Alto, Cisco, TCS, General Pool"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Target Job Profile / Role (Manual) <span class="text-rose-600">*</span></label>
-                <input id="fJobRole" name="jobRole" required type="text" placeholder="e.g. SOC Analyst L1, SDE-1, GET, Cyber Intern"
+                <label for="fJobRole" class="block font-semibold text-slate-700 mb-1">Target Job Profile / Role (Manual) <span class="text-rose-600">*</span></label>
+                <input id="fJobRole" name="jobRole" required type="text" placeholder="e.g. SOC Analyst L1, VAPT Intern, SDE-1"
                   class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600" />
               </div>
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Application / Drive Status <span class="text-rose-600">*</span></label>
+                <label for="fAppStatus" class="block font-semibold text-slate-700 mb-1">Application / Drive Status <span class="text-rose-600">*</span></label>
                 <select id="fAppStatus" name="appStatus" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600">
                   <option value="Ready to Apply">Ready to Apply</option>
                   <option value="Applied">Applied</option>
@@ -397,21 +417,21 @@
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Role Requirements / JD Notes / Certifications</label>
+              <label for="fJdNotes" class="block font-semibold text-slate-700 mb-1">Role Requirements / JD Notes / Certifications</label>
               <textarea id="fJdNotes" name="jdNotes" rows="2"
-                placeholder="Mention role-specific skills, certifications (e.g., CEH, CCNA, AWS), or JD eligibility requirements..."
+                placeholder="Mention role-specific skills, certifications (e.g., CEH, CCNA, TryHackMe labs), or JD eligibility requirements..."
                 class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600"></textarea>
             </div>
           </div>
 
           <!-- Submit Footer -->
           <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p class="text-[11px] text-slate-500">
-              Your profile &amp; links will be immediately searchable by the T&amp;P Cell during recruitment drives.
+            <p class="text-[11px] text-slate-500 leading-snug">
+              Your profile &amp; links will be immediately searchable by the TPO Cell during recruitment drives.
             </p>
             <button type="submit"
-              class="px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#1d4ed8] hover:bg-blue-800 shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              class="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#1d4ed8] hover:bg-blue-800 active:bg-blue-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-2 shrink-0">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span>Submit Drive Profile &amp; Application</span>
@@ -420,11 +440,10 @@
         </div>
       </form>
 
-      <!-- Right 4 Cols: Own Roll No Lookup & Own Submitted Entries -->
-      <div class="lg:col-span-4 space-y-6">
-        <!-- Own Roll No Lookup / Auto-Fill Card (Strict Self-Only Access) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
+      <!-- Right 4 Cols: Self-Only Roll No Lookup & Own Submitted Entries -->
+      <div class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <h3 class="text-sm font-bold text-slate-900">Check My Record (By Roll No)</h3>
             <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Self-Only Lookup</span>
           </div>
@@ -438,11 +457,11 @@
               class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
             <div class="flex gap-2">
               <button id="btnQuickLookup" type="button"
-                class="flex-1 px-4 py-2 rounded-xl text-xs font-bold bg-[#0f172a] text-white hover:bg-slate-800 transition cursor-pointer">
+                class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0f172a] text-white hover:bg-slate-800 active:bg-slate-950 transition cursor-pointer">
                 View &amp; Load My Profile
               </button>
               <button id="btnClearMyLookup" type="button"
-                class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
                 Clear
               </button>
             </div>
@@ -450,28 +469,45 @@
           <div id="lookupFeedbackBox"></div>
         </div>
 
-        <!-- My Submitted Drive Entries (Strictly Only Current Student's Lookup Result) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 id="mySubmissionsHeading" class="text-sm font-bold text-slate-900">My Submitted Drive Entries</h3>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 id="mySubmissionsHeading" class="text-sm font-bold text-slate-900 truncate">My Submitted Drive Entries</h3>
               <p id="mySubmissionsSub" class="text-[11px] text-slate-500">Enter your Roll No above to view your submissions</p>
             </div>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">RBAC</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 shrink-0">RBAC</span>
           </div>
-          <div id="recentSubmissionsList" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1">
-            <!-- Populated strictly for the queried Roll No -->
-          </div>
+          <div id="recentSubmissionsList" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- TAB 2: T&P DRIVE SHORTLISTING & RECRUITER EXPORT (ADMIN/VOLUNTEER)   -->
+  <!-- TAB 2: TPO CELL DRIVE SHORTLISTING & RECRUITER EXPORT (ADMIN ONLY)    -->
   <!-- ===================================================================== -->
-  <section id="viewTab2" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+  <section id="viewTab2" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
+    <!-- Live Shortlist KPIs -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Matching Profiles</span>
+        <div id="shortlistKpiCount" class="text-xl sm:text-2xl font-extrabold text-[#1d4ed8] font-mono-num mt-1">0</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Average CGPA</span>
+        <div id="shortlistKpiAvgCgpa" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num mt-1">0.00</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">T&amp;P Verified</span>
+        <div id="shortlistKpiVerified" class="text-xl sm:text-2xl font-extrabold text-emerald-700 font-mono-num mt-1">0</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Target Companies</span>
+        <div id="shortlistKpiCompanies" class="text-xl sm:text-2xl font-extrabold text-indigo-700 font-mono-num mt-1">0</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -508,22 +544,22 @@
       <!-- Cutoff & Search Filter Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-xs">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Min CGPA</label>
+          <label for="fltMinCgpa" class="block font-semibold text-slate-700 mb-1">Min CGPA</label>
           <input id="fltMinCgpa" type="number" step="0.1" min="0" max="10" value="0"
             class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num focus:outline-none focus:border-blue-600" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Min 10th %</label>
+          <label for="fltMin10th" class="block font-semibold text-slate-700 mb-1">Min 10th %</label>
           <input id="fltMin10th" type="number" step="1" min="0" max="100" value="0"
             class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num focus:outline-none focus:border-blue-600" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Min 12th/Dip %</label>
+          <label for="fltMin12th" class="block font-semibold text-slate-700 mb-1">Min 12th/Dip %</label>
           <input id="fltMin12th" type="number" step="1" min="0" max="100" value="0"
             class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num focus:outline-none focus:border-blue-600" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Max Backlogs</label>
+          <label for="fltMaxBacklogs" class="block font-semibold text-slate-700 mb-1">Max Backlogs</label>
           <select id="fltMaxBacklogs" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl bg-white font-mono-num focus:outline-none focus:border-blue-600">
             <option value="99">Any</option>
             <option value="0" selected>0 Only</option>
@@ -532,7 +568,7 @@
           </select>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Branch</label>
+          <label for="fltBranch" class="block font-semibold text-slate-700 mb-1">Branch</label>
           <select id="fltBranch" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-blue-600">
             <option value="All">All Branches</option>
             <option value="B.Tech CSE (Cyber Security)">CSE (Cyber Security)</option>
@@ -546,7 +582,7 @@
           </select>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Batch Year</label>
+          <label for="fltBatch" class="block font-semibold text-slate-700 mb-1">Batch Year</label>
           <select id="fltBatch" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl bg-white font-mono-num focus:outline-none focus:border-blue-600">
             <option value="All">All Batches</option>
             <option value="2026">2026</option>
@@ -556,8 +592,8 @@
           </select>
         </div>
         <div class="col-span-2">
-          <label class="block font-semibold text-slate-700 mb-1">Search Company / Role / Skill / Name</label>
-          <input id="fltKeyword" type="text" placeholder="e.g. Cisco, SOC, Python, Burp Suite, Roll No..."
+          <label for="fltKeyword" class="block font-semibold text-slate-700 mb-1">Search Company / Role / Skill / Name</label>
+          <input id="fltKeyword" type="text" placeholder="e.g. Palo Alto, SOC, Python, Burp Suite, Roll No..."
             class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
         </div>
       </div>
@@ -599,12 +635,12 @@
   <!-- ===================================================================== -->
   <!-- TAB 3: VOLUNTEER READINESS AUDIT & BATCH ANALYTICS (ADMIN ONLY)       -->
   <!-- ===================================================================== -->
-  <section id="viewTab3" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <section id="viewTab3" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
     <!-- Top Batch KPI Strip -->
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Registered Students</span>
-        <div class="mt-1.5 flex items-baseline justify-between">
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
           <span id="kpiTotalStudents" class="text-2xl font-extrabold text-slate-900 font-mono-num">0</span>
           <span id="kpiTotalSubmissions" class="text-[11px] font-semibold text-blue-700 font-mono-num">0 entries</span>
         </div>
@@ -612,7 +648,7 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">100% Drive Ready</span>
-        <div class="mt-1.5 flex items-baseline justify-between">
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
           <span id="kpiDriveReadyCount" class="text-2xl font-extrabold text-emerald-700 font-mono-num">0</span>
           <span id="kpiDriveReadyRate" class="text-[11px] font-bold text-emerald-700 font-mono-num">0%</span>
         </div>
@@ -620,7 +656,7 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Eligible (0 BL, CGPA &ge; 7.0)</span>
-        <div class="mt-1.5 flex items-baseline justify-between">
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
           <span id="kpiEligibleCount" class="text-2xl font-extrabold text-[#1d4ed8] font-mono-num">0</span>
           <span class="text-[11px] text-slate-400">Standard</span>
         </div>
@@ -628,7 +664,7 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pending T&amp;P Verify</span>
-        <div class="mt-1.5 flex items-baseline justify-between">
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
           <span id="kpiPendingVerifyCount" class="text-2xl font-extrabold text-amber-600 font-mono-num">0</span>
           <span class="text-[11px] text-slate-400">Audit Queue</span>
         </div>
@@ -636,19 +672,19 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs col-span-2 md:col-span-1">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Drive Applications</span>
-        <div class="mt-1.5 flex items-baseline justify-between">
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
           <span id="kpiActiveAppsCount" class="text-2xl font-extrabold text-indigo-700 font-mono-num">0</span>
           <span class="text-[11px] text-slate-400">Applied+</span>
         </div>
       </div>
     </div>
 
-    <!-- Branch Analytics + Backup/Restore Actions -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+    <!-- Branch Analytics + Backup/Restore & Sample Data Controls -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
         <div>
           <h3 class="text-sm font-bold text-slate-900">Branch-Wise Readiness &amp; Data Backup Controls</h3>
-          <p class="text-[11px] text-slate-500">Export/import full JSON backups or clear sample records before live batch drives</p>
+          <p class="text-[11px] text-slate-500">Export/import full JSON backups or load/clear sample records before live batch drives</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnExportJsonBackup" type="button"
@@ -659,6 +695,10 @@
             <span>Restore JSON Backup</span>
             <input id="inputRestoreJsonFile" type="file" accept="application/json,.json" class="hidden" />
           </label>
+          <button id="btnLoadSampleData" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+            Load Sample Data
+          </button>
           <button id="btnClearSampleData" type="button"
             class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
             Clear Sample Records
@@ -670,7 +710,7 @@
 
     <!-- Master Volunteer Audit Table -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="px-4 sm:px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-sm font-bold text-slate-900">Volunteer Readiness Milestone Audit Table</h3>
           <p class="text-[11px] text-slate-500">Toggle readiness milestones directly or open Audit / Edit for full profile edits &amp; volunteer remarks</p>
@@ -707,16 +747,16 @@
   <!-- ===================================================================== -->
   <!-- SLIDE-OVER VOLUNTEER AUDIT & RECORD EDITOR DRAWER                    -->
   <!-- ===================================================================== -->
-  <div id="volunteerAuditDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end">
+  <div id="volunteerAuditDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/65 flex justify-end">
     <div class="bg-white w-full max-w-xl h-full overflow-y-auto shadow-2xl border-l border-slate-200 flex flex-col justify-between animate-fade-slide">
-      <div class="p-5 sm:p-6 space-y-5 text-xs">
-        <div class="flex items-start justify-between border-b border-slate-200 pb-4">
-          <div>
-            <span id="drawerSubHeader" class="text-[11px] font-mono-num font-semibold text-blue-700"></span>
-            <h3 id="drawerMainTitle" class="text-lg font-extrabold text-slate-900 mt-0.5"></h3>
+      <div class="p-4 sm:p-6 space-y-5 text-xs">
+        <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-4">
+          <div class="min-w-0">
+            <span id="drawerSubHeader" class="text-[11px] font-mono-num font-semibold text-blue-700 block"></span>
+            <h3 id="drawerMainTitle" class="text-lg font-extrabold text-slate-900 mt-0.5 break-words"></h3>
             <div id="drawerQuickLinks" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
-          <button id="btnCloseAuditDrawer" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <button id="btnCloseAuditDrawer" type="button" aria-label="Close drawer" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 cursor-pointer shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -725,37 +765,37 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">CGPA</label>
+            <label for="edCgpa" class="block font-semibold text-slate-600 mb-1">CGPA</label>
             <input id="edCgpa" type="number" step="0.01" min="0" max="10" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">10th %</label>
+            <label for="edTenth" class="block font-semibold text-slate-600 mb-1">10th %</label>
             <input id="edTenth" type="number" step="0.1" min="0" max="100" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">12th/Dip %</label>
+            <label for="edTwelfth" class="block font-semibold text-slate-600 mb-1">12th/Dip %</label>
             <input id="edTwelfth" type="number" step="0.1" min="0" max="100" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Backlogs</label>
+            <label for="edBacklogs" class="block font-semibold text-slate-600 mb-1">Backlogs</label>
             <input id="edBacklogs" type="number" min="0" max="20" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono-num" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Target Company</label>
+            <label for="edCompany" class="block font-semibold text-slate-600 mb-1">Target Company</label>
             <input id="edCompany" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Target Job Role</label>
+            <label for="edJobRole" class="block font-semibold text-slate-600 mb-1">Target Job Role</label>
             <input id="edJobRole" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Application Status</label>
+            <label for="edAppStatus" class="block font-semibold text-slate-600 mb-1">Application Status</label>
             <select id="edAppStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
               <option value="Ready to Apply">Ready to Apply</option>
               <option value="Applied">Applied</option>
@@ -765,22 +805,22 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Assigned T&amp;P Volunteer</label>
+            <label for="edVolunteer" class="block font-semibold text-slate-600 mb-1">Assigned T&amp;P Volunteer</label>
             <select id="edVolunteer" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-              <option value="Saud Nadaf (T&P Volunteer)">Saud Nadaf (T&P Volunteer)</option>
-              <option value="Aman Kumar (T&P Coordinator)">Aman Kumar (T&P Coordinator)</option>
-              <option value="Sudhir Kumar (T&P Coordinator)">Sudhir Kumar (T&P Coordinator)</option>
-              <option value="Vibhuti Nandan (T&P Coordinator)">Vibhuti Nandan (T&P Coordinator)</option>
+              <option value="Saud Nadaf (T&P Volunteer)">Saud Nadaf (T&amp;P Volunteer)</option>
+              <option value="Aman Kumar (T&P Coordinator)">Aman Kumar (T&amp;P Coordinator)</option>
+              <option value="Sudhir Kumar (T&P Coordinator)">Sudhir Kumar (T&amp;P Coordinator)</option>
+              <option value="Vibhuti Nandan (T&P Coordinator)">Vibhuti Nandan (T&amp;P Coordinator)</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Core Skills</label>
+          <label for="edSkills" class="block font-semibold text-slate-600 mb-1">Core Skills</label>
           <input id="edSkills" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
         </div>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 cursor-pointer">
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
           <div>
             <span class="font-bold text-emerald-950 block">Verified by TPO / T&amp;P Cell</span>
             <span class="text-[11px] text-emerald-800">Confirm academic scores, public resume link &amp; eligibility</span>
@@ -794,12 +834,12 @@
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Volunteer Audit Remarks</label>
+          <label for="edRemarks" class="block font-semibold text-slate-600 mb-1">Volunteer Audit Remarks</label>
           <textarea id="edRemarks" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Add verification notes or feedback for student..."></textarea>
         </div>
       </div>
 
-      <div class="p-4 sm:px-6 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+      <div class="p-4 sm:px-6 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <button id="btnDeleteEntry" type="button"
           class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
           Delete Record
@@ -819,16 +859,16 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: ADMIN / T&P VOLUNTEER RBAC ACCESS GATE & PIN SETTINGS        -->
+  <!-- MODAL: ADMIN / TPO CONTROL RBAC GATE & PIN MANAGEMENT               -->
   <!-- ===================================================================== -->
-  <div id="adminGateModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-slide">
+  <div id="adminGateModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+    <div id="adminGateCard" class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-slide">
       <div class="px-5 py-4 bg-[#0f172a] text-white flex items-center justify-between border-b border-amber-400/20">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">DCE Darbhanga TPO Cell • RBAC</span>
-          <h3 id="adminGateTitle" class="text-sm font-bold">Admin / TPO Cell Access</h3>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">DCE Darbhanga TPO Cell • RBAC</span>
+          <h3 id="adminGateTitle" class="text-sm font-bold text-white">Admin / TPO Control Access</h3>
         </div>
-        <button id="btnCloseAdminGate" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+        <button id="btnCloseAdminGate" type="button" aria-label="Close Admin Modal" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -836,28 +876,30 @@
       </div>
 
       <div class="p-5 space-y-4 text-xs">
-        <div id="adminLoginSection" class="space-y-3">
-          <p class="text-slate-600 leading-relaxed">
-            Unlock full batch roster access, recruiter shortlisting filters, CSV/email export, volunteer readiness auditing, and cloud sync settings.
+        <div id="adminLoginSection" class="space-y-3.5">
+          <p id="adminGateContextNote" class="text-slate-600 leading-relaxed">
+            Unlock full batch roster access, recruiter shortlisting filters, CSV/email/resume exports, volunteer readiness auditing, and Firebase Cloud Sync settings.
           </p>
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px] flex items-center justify-between gap-2">
             <div>
-              <strong>Default TPO PIN:</strong> <code id="displayActivePinHint" class="font-mono-num font-bold">DCE2026</code>
+              <strong>Active TPO PIN:</strong> <code id="displayActivePinHint" class="font-mono-num font-bold bg-amber-100 px-1.5 py-0.5 rounded">DCE2026</code>
             </div>
             <button id="btnFillDemoPin" type="button"
-              class="px-2.5 py-1 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-bold text-[10px] transition cursor-pointer shrink-0">
-              Fill Demo PIN
+              class="px-3 py-1.5 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold text-[11px] transition cursor-pointer shrink-0">
+              Use PIN: DCE2026
             </button>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Admin / TPO Cell Passcode</label>
-            <input id="adminPinInput" type="password" placeholder="Enter PIN (e.g. DCE2026)"
-              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-mono-num focus:outline-none focus:border-blue-600" />
+            <label for="adminPinInput" class="block font-bold text-slate-700 mb-1">Admin / TPO Cell Passcode</label>
+            <input id="adminPinInput" type="password" autocomplete="off" placeholder="Enter PIN (e.g. DCE2026)"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-mono-num text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600" />
           </div>
-          <div id="adminPinError" class="hidden text-rose-600 font-semibold text-[11px]">Incorrect passcode. Please try again.</div>
+          <div id="adminPinError" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-[11px]">
+            Incorrect passcode. Please enter the active TPO PIN (default: DCE2026).
+          </div>
           <button id="btnVerifyAdminPin" type="button"
-            class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-[#1d4ed8] hover:bg-blue-800 transition cursor-pointer">
-            Unlock TPO / Admin Control Mode
+            class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-[#1d4ed8] hover:bg-blue-800 active:bg-blue-900 transition cursor-pointer shadow-xs">
+            Unlock TPO / Admin Mode
           </button>
         </div>
 
@@ -866,8 +908,19 @@
             ✓ Active Session: <strong>TPO / Admin Mode (Full Control)</strong>
           </div>
 
-          <div class="space-y-2 pt-1 border-t border-slate-100">
-            <label class="block font-bold text-slate-700">Change TPO / Admin Passcode</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="btnGoShortlistTab" type="button"
+              class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-[#1d4ed8] hover:bg-blue-800 transition cursor-pointer">
+              Open Drive Shortlisting
+            </button>
+            <button id="btnGoAuditTab" type="button"
+              class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer">
+              Open Volunteer Audit
+            </button>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <label for="newAdminPinInput" class="block font-bold text-slate-700">Update TPO / Admin Passcode</label>
             <div class="flex gap-2">
               <input id="newAdminPinInput" type="text" placeholder="New Passcode (min 4 chars)"
                 class="flex-1 px-3 py-2 border border-slate-300 rounded-xl font-mono-num focus:outline-none focus:border-blue-600" />
@@ -879,7 +932,7 @@
           </div>
 
           <button id="btnSwitchToStudentRole" type="button"
-            class="w-full py-2.5 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition cursor-pointer">
+            class="w-full py-2.5 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
             Lock &amp; Switch to Student View
           </button>
         </div>
@@ -888,16 +941,16 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: CLOUD SYNC / FIREBASE SETUP                                    -->
+  <!-- MODAL: CLOUD SYNC / FIREBASE FIRESTORE SETUP                          -->
   <!-- ===================================================================== -->
-  <div id="cloudSetupModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-slide">
+  <div id="cloudSetupModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div id="cloudSetupCard" class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-slide">
       <div class="px-5 py-4 bg-[#0f172a] text-white flex items-center justify-between">
         <div>
           <h3 class="text-sm font-bold">Cloud Sync / Firebase Firestore Setup</h3>
-          <p class="text-[11px] text-slate-400">Connect live multi-device sync across all students &amp; volunteers</p>
+          <p class="text-[11px] text-slate-300">Connect live multi-device sync across all students &amp; volunteers</p>
         </div>
-        <button id="btnCloseCloudModal" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+        <button id="btnCloseCloudModal" type="button" aria-label="Close Cloud Modal" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -906,11 +959,11 @@
 
       <div class="p-5 space-y-3.5 text-xs">
         <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-950 leading-relaxed">
-          <strong>How it works:</strong> By default, this portal works immediately in <strong>Local / Instant Mode</strong> (zero setup required). To enable <strong>Live Multi-Device Cloud Sync</strong> when deploying on GitHub Pages or Netlify, paste your Firebase Web App Config JSON below (or hardcode it into <code class="font-mono-num bg-blue-100 px-1 rounded">FIREBASE_CONFIG</code> in <code class="font-mono-num bg-blue-100 px-1 rounded">index.html</code>).
+          <strong>How it works:</strong> By default, this portal runs immediately in <strong>Local / Instant Mode</strong> (zero setup required). To enable <strong>Live Multi-Device Cloud Sync</strong> on GitHub Pages or any static host, paste your Firebase Web App Config JSON below.
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">Firebase Web App Config JSON</label>
+          <label for="firebaseConfigInput" class="block font-bold text-slate-700 mb-1">Firebase Web App Config JSON</label>
           <textarea id="firebaseConfigInput" rows="6"
             placeholder='{
   "apiKey": "AIzaSy...",
@@ -923,7 +976,7 @@
             class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono-num text-[11px] focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
-        <div class="flex items-center justify-between pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
           <button id="btnDisconnectCloud" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
             Use Local / Instant Mode
           </button>
@@ -938,30 +991,30 @@
   <!-- ===================================================================== -->
   <!-- OFFICIAL INSTITUTIONAL & ATTRIBUTION FOOTER                           -->
   <!-- ===================================================================== -->
-  <footer class="bg-[#081120] text-slate-300 border-t border-slate-800 mt-10">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
-      <div class="space-y-0.5">
-        <p class="font-bold text-white">
+  <footer class="w-full bg-[#060d18] text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5 min-w-0">
+        <p class="font-bold text-white leading-snug">
           Darbhanga College of Engineering (DCE Darbhanga) — Training &amp; Placement (TPO) Cell
         </p>
-        <p class="text-[11px] text-slate-400">
-          Department of Science &amp; Technology, Govt. of Bihar (DSTTE)
+        <p class="text-[11px] text-slate-400 leading-snug">
+          Department of Science, Technology &amp; Technical Education, Govt. of Bihar (DSTTE)
         </p>
       </div>
 
-      <div class="md:text-right space-y-0.5">
-        <p class="text-slate-200 font-medium">
-          Prepared &amp; Managed by: <strong class="text-amber-300">Saud Nadaf</strong> — Volunteer, Training &amp; Placement Cell, DCE Darbhanga
+      <div class="md:text-right space-y-0.5 min-w-0">
+        <p class="text-slate-200 font-medium leading-snug">
+          Compiled &amp; Managed by: <strong class="text-amber-300">Saud Nadaf</strong> — Volunteer, Training &amp; Placement Cell (TPO Cell), DCE Darbhanga
         </p>
         <p class="text-[11px] text-slate-400">
-          GitHub: <a href="https://github.com/saudnadaf09" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline font-mono-num">https://github.com/saudnadaf09</a>
+          B.Tech CSE Cyber Security • Darbhanga College of Engineering • GitHub: <a href="https://github.com/saudnadaf09" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline font-mono-num">saudnadaf09</a>
         </p>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION ENGINE (LOCAL INSTANT MODE + OPTIONAL FIREBASE FIRESTORE) -->
+  <!-- APPLICATION LOGIC (STATE, RBAC, LOCAL FALLBACK & OPTIONAL FIRESTORE)  -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -975,8 +1028,99 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    const FIREBASE_CONFIG = null;
+
+    const STORAGE_KEY_RECORDS = 'dce_darbhanga_tnp_records_v4';
+    const STORAGE_KEY_FB_CFG = 'dce_darbhanga_tnp_fb_cfg_v1';
+    const STORAGE_KEY_ROLE = 'dce_darbhanga_tnp_role_v1';
+    const STORAGE_KEY_ADMIN_PIN = 'dce_darbhanga_tnp_admin_pin_v1';
+    const STORAGE_KEY_LAST_STUDENT_ROLL = 'dce_darbhanga_tnp_last_roll_v1';
+    const DEFAULT_ADMIN_PIN = 'DCE2026';
+
+    const MILESTONES = [
+      { key: 'resume', label: 'Resume Verified', desc: 'ATS layout & public PDF link' },
+      { key: 'social', label: 'LinkedIn & GitHub', desc: 'Active profiles & pinned work' },
+      { key: 'dsa', label: 'Core DSA / CS', desc: 'DSA, OS, CN, DBMS basics ready' },
+      { key: 'projects', label: 'Projects Audited', desc: '2+ documented projects/labs' },
+      { key: 'mock', label: 'Mock Interview', desc: 'Completed peer/mentor mock' },
+      { key: 'docs', label: 'Academic Docs', desc: 'Marksheets & ID proofs ready' }
+    ];
+
+    const SAMPLE_DATA = [
+      {
+        id: 'dce-23105129001-palo-alto-soc-analyst',
+        isSample: true,
+        name: 'Saud Nadaf',
+        rollNo: '23105129001',
+        branch: 'B.Tech CSE (Cyber Security)',
+        batch: '2027',
+        gender: 'Male',
+        cgpa: 8.64,
+        tenthPct: 89.2,
+        twelfthPct: 86.5,
+        backlogs: 0,
+        phone: '9876543210',
+        email: 'saud.nadaf@dcedarbhanga.ac.in',
+        resumeUrl: 'https://drive.google.com/file/d/sample-saud-resume/view',
+        linkedinUrl: 'https://www.linkedin.com/in/saud-nadaf',
+        githubUrl: 'https://github.com/saudnadaf09',
+        portfolioUrl: 'https://github.com/saudnadaf09',
+        skills: 'Python, Linux, Wireshark, Burp Suite, SIEM Logs, Network Security',
+        domain: 'Cyber Security / SOC / VAPT',
+        company: 'Palo Alto Networks',
+        jobRole: 'SOC Analyst / Cyber Security Intern',
+        appStatus: 'Ready to Apply',
+        jdNotes: 'Sample record: SIEM log triage, packet analysis, and vulnerability reporting.',
+        checks: { resume: true, social: true, dsa: true, projects: true, mock: true, docs: true },
+        verifiedByTnP: true,
+        volunteer: 'Saud Nadaf (T&P Volunteer)',
+        remarks: 'Sample verified profile; ready for drive shortlisting.',
+        updatedAt: Date.now() - 3600000
+      },
+      {
+        id: 'dce-23105110014-tcs-digital-sde-1',
+        isSample: true,
+        name: 'Ananya Kumari',
+        rollNo: '23105110014',
+        branch: 'B.Tech CSE',
+        batch: '2027',
+        gender: 'Female',
+        cgpa: 8.92,
+        tenthPct: 91.4,
+        twelfthPct: 88.8,
+        backlogs: 0,
+        phone: '9835011223',
+        email: 'ananya.cse@dcedarbhanga.ac.in',
+        resumeUrl: 'https://drive.google.com/file/d/sample-ananya-resume/view',
+        linkedinUrl: 'https://www.linkedin.com/in/ananya-kumari-dce',
+        githubUrl: 'https://github.com/ananyakumari-dev',
+        portfolioUrl: '',
+        skills: 'Java, Spring Boot, SQL, Data Structures, REST APIs',
+        domain: 'Software Development (SDE)',
+        company: 'TCS',
+        jobRole: 'Digital Software Engineer',
+        appStatus: 'Applied',
+        jdNotes: 'Sample record: Cleared coding practice rounds; resume verified by TPO Cell.',
+        checks: { resume: true, social: true, dsa: true, projects: true, mock: false, docs: true },
+        verifiedByTnP: true,
+        volunteer: 'Aman Kumar (T&P Coordinator)',
+        remarks: 'Sample record: Schedule technical mock before interview round.',
+        updatedAt: Date.now() - 7200000
+      }
+    ];
+
+    let records = [];
+    let activeTab = 1;
+    let pendingTargetTabAfterUnlock = null;
+    let currentRole = 'student';
+    let selfLookupRoll = '';
+    let activeDrawerId = null;
+    let cloudMode = false;
+    let firestoreDb = null;
+    let unsubscribeSnapshot = null;
+
     // =========================================================================
-    // HELPER FUNCTIONS (SAFE ESCAPING, READINESS SCORING, WHATSAPP & TOAST)
+    // HELPER FUNCTIONS
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? '')
@@ -990,7 +1134,7 @@
     function formatWhatsAppUrl(phone, name, company) {
       const digits = String(phone || '').replace(/\D/g, '');
       const normalized = digits.length === 10 ? `91${digits}` : digits;
-      const msg = encodeURIComponent(`Hello ${name || 'Student'}, regarding DCE Darbhanga T&P Cell placement drive${company ? ` (${company})` : ''}.`);
+      const msg = encodeURIComponent(`Hello ${name || 'Student'}, regarding DCE Darbhanga TPO Cell placement drive${company ? ` (${company})` : ''}.`);
       return `https://wa.me/${normalized}?text=${msg}`;
     }
 
@@ -1015,7 +1159,7 @@
       const txt = document.getElementById('toastText');
       if (!el || !dot || !txt) return;
 
-      dot.className = `w-2 h-2 rounded-full ${
+      dot.className = `w-2 h-2 rounded-full shrink-0 ${
         type === 'warning' ? 'bg-amber-400' : type === 'info' ? 'bg-sky-400' : 'bg-emerald-400'
       }`;
       txt.textContent = message;
@@ -1028,11 +1172,11 @@
     }
 
     // =========================================================================
-    // RBAC ROLE MANAGEMENT (STRICT STUDENT RESTRICTED DEFAULT + ADMIN GATE)
+    // RBAC ROLE MANAGEMENT (STUDENT VIEW DEFAULT + TPO / ADMIN PIN UNLOCK)
     // =========================================================================
     function getStoredAdminPin() {
       try {
-        return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+        return (localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PIN).trim();
       } catch (e) {
         return DEFAULT_ADMIN_PIN;
       }
@@ -1047,97 +1191,127 @@
       const label = document.getElementById('roleStatusLabel');
       const lock2 = document.getElementById('lockIconTab2');
       const lock3 = document.getElementById('lockIconTab3');
+      const quickLockBtn = document.getElementById('btnQuickLockStudent');
       const view1 = document.getElementById('viewTab1');
       const view2 = document.getElementById('viewTab2');
       const view3 = document.getElementById('viewTab3');
 
       if (isAdmin()) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
         label.textContent = 'TPO / Admin Mode (Full Control)';
         if (lock2) lock2.classList.add('hidden');
         if (lock3) lock3.classList.add('hidden');
+        if (quickLockBtn) quickLockBtn.classList.remove('hidden');
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
         label.textContent = 'Student View (Restricted)';
         if (lock2) lock2.classList.remove('hidden');
         if (lock3) lock3.classList.remove('hidden');
+        if (quickLockBtn) quickLockBtn.classList.add('hidden');
         if (activeTab === 2 || activeTab === 3) {
           activeTab = 1;
         }
       }
 
-      view1.classList.toggle('hidden', activeTab !== 1);
-      view2.classList.toggle('hidden', activeTab !== 2 || !isAdmin());
-      view3.classList.toggle('hidden', activeTab !== 3 || !isAdmin());
+      if (view1) view1.classList.toggle('hidden', activeTab !== 1);
+      if (view2) view2.classList.toggle('hidden', activeTab !== 2 || !isAdmin());
+      if (view3) view3.classList.toggle('hidden', activeTab !== 3 || !isAdmin());
 
       [1, 2, 3].forEach(n => {
         const btn = document.getElementById(`navTab${n}`);
         if (!btn) return;
         if (n === activeTab) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer bg-[#1d4ed8] text-white shadow-xs';
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer bg-[#1d4ed8] text-white shadow-xs';
         } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer text-slate-300 hover:text-white';
+          btn.className = 'px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70';
         }
       });
     }
 
-    function openAdminGateModal() {
+    function openAdminGateModal(targetTabAfterUnlock = null) {
+      pendingTargetTabAfterUnlock = targetTabAfterUnlock;
+
       const loginSec = document.getElementById('adminLoginSection');
       const activeSec = document.getElementById('adminActiveSection');
       const titleEl = document.getElementById('adminGateTitle');
+      const contextNote = document.getElementById('adminGateContextNote');
       const pinInput = document.getElementById('adminPinInput');
       const errEl = document.getElementById('adminPinError');
       const hintEl = document.getElementById('displayActivePinHint');
+      const fillBtn = document.getElementById('btnFillDemoPin');
       const modalEl = document.getElementById('adminGateModal');
 
+      const activePin = getStoredAdminPin();
       if (pinInput) pinInput.value = '';
       if (errEl) errEl.classList.add('hidden');
-      if (hintEl) hintEl.textContent = getStoredAdminPin();
+      if (hintEl) hintEl.textContent = activePin;
+      if (fillBtn) fillBtn.textContent = `Use PIN: ${activePin}`;
+
+      if (contextNote) {
+        if (targetTabAfterUnlock === 2) {
+          contextNote.textContent = 'Enter the TPO / Admin PIN to unlock Tab 2 (Drive Shortlisting & Export) and view/export eligible candidates.';
+        } else if (targetTabAfterUnlock === 3) {
+          contextNote.textContent = 'Enter the TPO / Admin PIN to unlock Tab 3 (Volunteer Audit & Analytics) and manage batch readiness or backups.';
+        } else {
+          contextNote.textContent = 'Unlock full batch roster access, recruiter shortlisting filters, CSV/email/resume exports, volunteer readiness auditing, and Firebase Cloud Sync settings.';
+        }
+      }
 
       if (isAdmin()) {
         titleEl.textContent = 'TPO / Admin Session & Passcode Settings';
         loginSec.classList.add('hidden');
         activeSec.classList.remove('hidden');
       } else {
-        titleEl.textContent = 'Admin / TPO Cell Access Login';
+        titleEl.textContent = 'Admin / TPO Control Access';
         loginSec.classList.remove('hidden');
         activeSec.classList.add('hidden');
       }
 
       modalEl.classList.remove('hidden');
       if (!isAdmin() && pinInput) {
-        setTimeout(() => pinInput.focus(), 50);
+        setTimeout(() => {
+          try { pinInput.focus({ preventScroll: true }); } catch (e) { pinInput.focus(); }
+        }, 60);
       }
     }
 
     function closeAdminGateModal() {
+      pendingTargetTabAfterUnlock = null;
       const modalEl = document.getElementById('adminGateModal');
       if (modalEl) modalEl.classList.add('hidden');
     }
 
-    function setRole(nextRole) {
+    function setRole(nextRole, desiredTab = null) {
       currentRole = nextRole === 'admin' ? 'admin' : 'student';
       try {
         localStorage.setItem(STORAGE_KEY_ROLE, currentRole);
       } catch (e) {}
+
+      if (currentRole === 'admin') {
+        activeTab = desiredTab === 2 || desiredTab === 3 ? desiredTab : (activeTab === 1 ? 2 : activeTab);
+      } else {
+        activeTab = 1;
+      }
+
       applyRoleUI();
       renderAll();
     }
 
     // =========================================================================
-    // DATA PERSISTENCE LAYER (INSTANT LOCAL MODE + SEAMLESS FIRESTORE SYNC)
+    // DATA PERSISTENCE (LOCAL STORAGE WITH AUTOMATIC FALLBACK + FIRESTORE)
     // =========================================================================
     function loadLocalRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_RECORDS);
         if (!raw) {
-          records = [...SAMPLE_DATA];
+          records = SAMPLE_DATA.map(item => ({ ...item, checks: { ...item.checks } }));
           saveLocalRecords();
         } else {
-          records = JSON.parse(raw);
+          const parsed = JSON.parse(raw);
+          records = Array.isArray(parsed) ? parsed : SAMPLE_DATA.map(item => ({ ...item, checks: { ...item.checks } }));
         }
       } catch (e) {
-        records = [...SAMPLE_DATA];
+        records = SAMPLE_DATA.map(item => ({ ...item, checks: { ...item.checks } }));
       }
     }
 
@@ -1145,18 +1319,19 @@
       try {
         localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
       } catch (e) {
-        console.warn('Local storage save skipped:', e);
+        console.warn('Local storage fallback active:', e);
       }
     }
 
     function setCloudStatusUI(isCloud, text) {
       const dot = document.getElementById('cloudStatusDot');
       const label = document.getElementById('cloudStatusLabel');
+      if (!dot || !label) return;
       if (isCloud) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        label.textContent = text || 'Live Cloud Sync';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        label.textContent = text || 'Cloud Sync Active';
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
         label.textContent = text || 'Local / Instant Mode';
       }
     }
@@ -1204,16 +1379,16 @@
             renderAll();
           },
           (err) => {
-            console.error('Firestore listener error:', err);
-            showToast('Cloud sync interrupted; using local cache.', 'warning');
+            console.error('Firestore snapshot listener error:', err);
+            showToast('Cloud sync interrupted; continuing in local mode.', 'warning');
           }
         );
 
         cloudMode = true;
-        setCloudStatusUI(true, 'Live Cloud Sync');
+        setCloudStatusUI(true, 'Cloud Sync Active');
         return true;
       } catch (err) {
-        console.warn('Cloud connection fallback to Local Mode:', err);
+        console.warn('Firebase connection fallback to Local Mode:', err);
         cloudMode = false;
         firestoreDb = null;
         setCloudStatusUI(false, 'Local / Instant Mode');
@@ -1236,7 +1411,7 @@
           const docRef = doc(firestoreDb, 'artifacts', appNamespace, 'public', 'data', 'student_drives', recordObj.id);
           await setDoc(docRef, recordObj);
         } catch (err) {
-          console.error('Cloud write error:', err);
+          console.error('Firestore write error:', err);
         }
       }
     }
@@ -1252,18 +1427,18 @@
           const docRef = doc(firestoreDb, 'artifacts', appNamespace, 'public', 'data', 'student_drives', id);
           await deleteDoc(docRef);
         } catch (err) {
-          console.error('Cloud delete error:', err);
+          console.error('Firestore delete error:', err);
         }
       }
     }
 
     // =========================================================================
-    // NAVIGATION TABS (RBAC ENFORCED)
+    // TAB NAVIGATION
     // =========================================================================
     function switchTab(tabNum) {
       if ((tabNum === 2 || tabNum === 3) && !isAdmin()) {
-        showToast('TPO / Admin login is required to open Drive Shortlisting or Volunteer Audit.', 'warning');
-        openAdminGateModal();
+        showToast('TPO / Admin PIN unlock required for Tabs 2 & 3.', 'warning');
+        openAdminGateModal(tabNum);
         return;
       }
       activeTab = tabNum;
@@ -1272,16 +1447,13 @@
     }
 
     // =========================================================================
-    // TAB 1 RENDERING & STRICT SELF-ONLY ROLL NUMBER LOOKUP
+    // TAB 1: SELF-ONLY ROLL NUMBER LOOKUP & OWN SUBMISSIONS
     // =========================================================================
     function renderTab1() {
-      document.getElementById('heroProfileCount').textContent = isAdmin()
-        ? `${records.length} (Admin Visible)`
-        : 'Protected by RBAC';
-
       const listEl = document.getElementById('recentSubmissionsList');
       const headingEl = document.getElementById('mySubmissionsHeading');
       const subEl = document.getElementById('mySubmissionsSub');
+      if (!listEl || !headingEl || !subEl) return;
 
       if (!selfLookupRoll) {
         headingEl.textContent = 'My Submitted Drive Entries';
@@ -1290,7 +1462,7 @@
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-center space-y-1.5">
             <p class="text-xs font-bold text-slate-800">Privacy-First Student Lookup</p>
             <p class="text-[11px] text-slate-500 leading-relaxed">
-              Enter your exact <strong>University Roll No</strong> on the left to view your submitted application status, verification badge, and load your profile for editing.
+              Enter your exact <strong>University Roll No</strong> above to inspect your submitted application status, T&amp;P verification badge, and load your profile for editing.
             </p>
           </div>
         `;
@@ -1305,17 +1477,18 @@
       subEl.textContent = `${ownMatches.length} record${ownMatches.length === 1 ? '' : 's'} matched your Roll No`;
 
       if (ownMatches.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No submitted drive entries found for Roll No <strong>${escapeHtml(selfLookupRoll)}</strong>. Submit the form to register.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No submitted drive entries found for Roll No <strong>${escapeHtml(selfLookupRoll)}</strong>. Submit the form on the left to register.</p>`;
         return;
       }
 
       listEl.innerHTML = ownMatches.map(r => `
         <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition space-y-1.5">
           <div class="flex items-start justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-slate-900 text-xs">${escapeHtml(r.name)}</span>
                 <span class="font-mono-num text-[11px] text-slate-500">(${escapeHtml(r.rollNo)})</span>
+                ${r.isSample ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-slate-200 text-slate-600">SAMPLE</span>' : ''}
               </div>
               <span class="text-[11px] text-slate-500 block">${escapeHtml(r.branch)} • Batch ${escapeHtml(r.batch)} • CGPA ${Number(r.cgpa).toFixed(2)}</span>
             </div>
@@ -1348,7 +1521,6 @@
         return;
       }
 
-      // Strict exact Roll No match so students cannot enumerate or browse other students' roll numbers
       const matches = records.filter(r => String(r.rollNo).trim().toLowerCase() === q.toLowerCase());
 
       if (matches.length === 0) {
@@ -1363,7 +1535,7 @@
         const emailMatch = String(latest.email || '').toLowerCase() === verifyInput;
         const phoneMatch = String(latest.phone || '').replace(/\D/g, '') === verifyInput.replace(/\D/g, '') && verifyInput.replace(/\D/g, '').length >= 6;
         if (!emailMatch && !phoneMatch) {
-          box.innerHTML = `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">Verification mismatch: Email/Phone did not match the record for Roll No <strong>${escapeHtml(q)}</strong>.</div>`;
+          box.innerHTML = `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">Verification mismatch: Email/Phone did not match Roll No <strong>${escapeHtml(q)}</strong>.</div>`;
           return;
         }
       }
@@ -1406,7 +1578,7 @@
     }
 
     // =========================================================================
-    // TAB 2: T&P DRIVE SHORTLISTING & RECRUITER EXPORT (ADMIN ONLY)
+    // TAB 2: TPO CELL DRIVE SHORTLISTING & RECRUITER EXPORT (ADMIN ONLY)
     // =========================================================================
     function getShortlistedRecords() {
       if (!isAdmin()) return [];
@@ -1448,6 +1620,15 @@
       if (!isAdmin()) return;
       const list = getShortlistedRecords();
       document.getElementById('shortlistMatchBadge').textContent = `${list.length} Eligible Student${list.length === 1 ? '' : 's'} Matched`;
+      document.getElementById('shortlistKpiCount').textContent = list.length;
+
+      const avgCgpa = list.length > 0
+        ? (list.reduce((sum, r) => sum + (Number(r.cgpa) || 0), 0) / list.length).toFixed(2)
+        : '0.00';
+      document.getElementById('shortlistKpiAvgCgpa').textContent = avgCgpa;
+      document.getElementById('shortlistKpiVerified').textContent = list.filter(r => Boolean(r.verifiedByTnP)).length;
+      const uniqueCompanies = new Set(list.map(r => String(r.company || '').trim().toLowerCase()).filter(Boolean));
+      document.getElementById('shortlistKpiCompanies').textContent = uniqueCompanies.size;
 
       const tbody = document.getElementById('recruiterTableBody');
       const emptyEl = document.getElementById('recruiterEmptyState');
@@ -1504,7 +1685,7 @@
 
           <td class="py-3 pl-3 pr-4 whitespace-nowrap">
             <div class="flex items-center gap-1.5">
-              ${r.resumeUrl ? `<a href="${escapeHtml(r.resumeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Resume PDF</a>` : ''}
+              ${r.resumeUrl ? `<a href="${escapeHtml(r.resumeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">Resume</a>` : ''}
               ${r.linkedinUrl ? `<a href="${escapeHtml(r.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">LinkedIn</a>` : ''}
               ${r.githubUrl ? `<a href="${escapeHtml(r.githubUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition">GitHub</a>` : ''}
               ${r.portfolioUrl ? `<a href="${escapeHtml(r.portfolioUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">Portfolio</a>` : ''}
@@ -1523,25 +1704,10 @@
       }
 
       const headers = [
-        'Roll No',
-        'Name',
-        'Branch',
-        'Batch',
-        '10th %',
-        '12th/Diploma %',
-        'CGPA',
-        'Active Backlogs',
-        'Mobile',
-        'Email',
-        'Core Skills',
-        'Target Company',
-        'Target Role',
-        'Application Status',
-        'Resume Link',
-        'LinkedIn URL',
-        'GitHub URL',
-        'Portfolio URL',
-        'T&P Verification Status'
+        'Roll No', 'Name', 'Branch', 'Batch', '10th %', '12th/Diploma %', 'CGPA',
+        'Active Backlogs', 'Mobile', 'Email', 'Core Skills', 'Target Company',
+        'Target Role', 'Application Status', 'Resume Link', 'LinkedIn URL',
+        'GitHub URL', 'Portfolio URL', 'T&P Verification Status'
       ];
 
       const esc = (val) => {
@@ -1554,25 +1720,13 @@
       const rows = [
         headers.join(','),
         ...list.map(r => [
-          r.rollNo,
-          r.name,
-          r.branch,
-          r.batch,
+          r.rollNo, r.name, r.branch, r.batch,
           Number(r.tenthPct || 0).toFixed(1),
           Number(r.twelfthPct || 0).toFixed(1),
           Number(r.cgpa || 0).toFixed(2),
-          r.backlogs,
-          r.phone,
-          r.email,
-          r.skills,
-          r.company,
-          r.jobRole,
-          r.appStatus,
-          r.resumeUrl,
-          r.linkedinUrl,
-          r.githubUrl,
-          r.portfolioUrl,
-          r.verifiedByTnP ? 'Verified by T&P Cell' : 'Pending Verification'
+          r.backlogs, r.phone, r.email, r.skills, r.company, r.jobRole,
+          r.appStatus, r.resumeUrl, r.linkedinUrl, r.githubUrl, r.portfolioUrl,
+          r.verifiedByTnP ? 'Verified by TPO Cell' : 'Pending Verification'
         ].map(esc).join(','))
       ];
 
@@ -1633,7 +1787,6 @@
       document.getElementById('kpiPendingVerifyCount').textContent = pendingVerify;
       document.getElementById('kpiActiveAppsCount').textContent = activeApps;
 
-      // Branch-Wise Readiness Bars
       const branchGroups = {};
       records.forEach(r => {
         const br = r.branch || 'Other';
@@ -1653,9 +1806,9 @@
           const avgPct = Math.round(g.avgScoreSum / g.total);
           return `
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center justify-between text-xs gap-2">
                 <span class="font-bold text-slate-800 truncate">${escapeHtml(br.replace('B.Tech ', ''))}</span>
-                <span class="font-mono-num text-[11px] font-bold text-[#1d4ed8]">${avgPct}% Avg Ready</span>
+                <span class="font-mono-num text-[11px] font-bold text-[#1d4ed8] shrink-0">${avgPct}% Ready</span>
               </div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div style="width: ${avgPct}%" class="h-full bg-[#1d4ed8] rounded-full"></div>
@@ -1669,7 +1822,6 @@
         }).join('');
       }
 
-      // Master Volunteer Audit Table
       const q = document.getElementById('auditSearchInput').value.trim().toLowerCase();
       const filteredAudit = records.filter(r => {
         if (!q) return true;
@@ -1742,7 +1894,6 @@
         `;
       }).join('');
 
-      // Attach inline audit listeners
       tbody.querySelectorAll('[data-audit-cb]').forEach(cb => {
         cb.addEventListener('change', async (e) => {
           const [id, key] = e.target.getAttribute('data-audit-cb').split(':');
@@ -1786,7 +1937,7 @@
       document.getElementById('drawerMainTitle').textContent = rec.name;
 
       document.getElementById('drawerQuickLinks').innerHTML = `
-        ${rec.resumeUrl ? `<a href="${escapeHtml(rec.resumeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Open Resume PDF ↗</a>` : ''}
+        ${rec.resumeUrl ? `<a href="${escapeHtml(rec.resumeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Resume PDF ↗</a>` : ''}
         ${rec.linkedinUrl ? `<a href="${escapeHtml(rec.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">LinkedIn ↗</a>` : ''}
         ${rec.githubUrl ? `<a href="${escapeHtml(rec.githubUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300">GitHub ↗</a>` : ''}
         ${rec.phone ? `<a href="${formatWhatsAppUrl(rec.phone, rec.name, rec.company)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">WhatsApp (${escapeHtml(rec.phone)}) ↗</a>` : ''}
@@ -1832,16 +1983,20 @@
     }
 
     // =========================================================================
-    // EVENT BINDINGS & BOOTSTRAP
+    // EVENT BINDINGS & INITIALIZATION
     // =========================================================================
     function bindAllEvents() {
       document.getElementById('navTab1').addEventListener('click', () => switchTab(1));
       document.getElementById('navTab2').addEventListener('click', () => switchTab(2));
       document.getElementById('navTab3').addEventListener('click', () => switchTab(3));
-      document.getElementById('btnHeroAdminAccess').addEventListener('click', openAdminGateModal);
-      document.getElementById('btnRoleGateTrigger').addEventListener('click', openAdminGateModal);
+      document.getElementById('btnHeroAdminAccess').addEventListener('click', () => openAdminGateModal(2));
+      document.getElementById('btnRoleGateTrigger').addEventListener('click', () => openAdminGateModal(null));
+      document.getElementById('btnQuickLockStudent').addEventListener('click', () => {
+        setRole('student');
+        showToast('Switched back to Student View (Restricted).', 'info');
+      });
 
-      // Admin RBAC Gate Modal Actions
+      // Admin RBAC Gate Modal
       document.getElementById('btnCloseAdminGate').addEventListener('click', closeAdminGateModal);
       document.getElementById('adminGateModal').addEventListener('click', (e) => {
         if (e.target.id === 'adminGateModal') closeAdminGateModal();
@@ -1849,18 +2004,22 @@
 
       document.getElementById('btnFillDemoPin').addEventListener('click', () => {
         const activePin = getStoredAdminPin();
-        document.getElementById('adminPinInput').value = activePin;
+        const pinInput = document.getElementById('adminPinInput');
+        pinInput.value = activePin;
         document.getElementById('adminPinError').classList.add('hidden');
-        showToast(`Filled passcode (${activePin}). Click Unlock to enter TPO Mode.`, 'info');
+        pinInput.focus();
+        showToast(`Filled PIN (${activePin}). Tap "Unlock TPO / Admin Mode".`, 'info');
       });
 
       document.getElementById('btnVerifyAdminPin').addEventListener('click', () => {
         const entered = document.getElementById('adminPinInput').value.trim();
+        const expected = getStoredAdminPin();
         const errEl = document.getElementById('adminPinError');
-        if (entered === getStoredAdminPin()) {
+        if (entered.toUpperCase() === expected.toUpperCase()) {
+          const targetTab = pendingTargetTabAfterUnlock;
           errEl.classList.add('hidden');
-          setRole('admin');
           closeAdminGateModal();
+          setRole('admin', targetTab);
           showToast('Unlocked TPO / Admin Mode (Full Control).');
         } else {
           errEl.classList.remove('hidden');
@@ -1874,6 +2033,16 @@
         }
       });
 
+      document.getElementById('btnGoShortlistTab').addEventListener('click', () => {
+        closeAdminGateModal();
+        switchTab(2);
+      });
+
+      document.getElementById('btnGoAuditTab').addEventListener('click', () => {
+        closeAdminGateModal();
+        switchTab(3);
+      });
+
       document.getElementById('btnUpdateAdminPin').addEventListener('click', () => {
         const nextPin = document.getElementById('newAdminPinInput').value.trim();
         if (nextPin.length < 4) {
@@ -1885,37 +2054,14 @@
         } catch (e) {}
         document.getElementById('newAdminPinInput').value = '';
         document.getElementById('displayActivePinHint').textContent = nextPin;
+        document.getElementById('btnFillDemoPin').textContent = `Use PIN: ${nextPin}`;
         showToast('Updated TPO / Admin passcode.');
       });
 
       document.getElementById('btnSwitchToStudentRole').addEventListener('click', () => {
-        setRole('student');
         closeAdminGateModal();
+        setRole('student');
         showToast('Locked & switched to Student View (Restricted).', 'info');
-      });
-
-      document.getElementById('adminPinInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          document.getElementById('btnVerifyAdminPin').click();
-        }
-      });
-
-      document.getElementById('btnUpdateAdminPin').addEventListener('click', () => {
-        const nextPin = document.getElementById('newAdminPinInput').value.trim();
-        if (nextPin.length < 4) {
-          showToast('Passcode must be at least 4 characters.', 'warning');
-          return;
-        }
-        localStorage.setItem(STORAGE_KEY_ADMIN_PIN, nextPin);
-        document.getElementById('newAdminPinInput').value = '';
-        showToast('Updated Admin / T&P passcode.');
-      });
-
-      document.getElementById('btnSwitchToStudentRole').addEventListener('click', () => {
-        setRole('student');
-        closeAdminGateModal();
-        showToast('Switched back to Student View (Restricted).', 'info');
       });
 
       // Student Self-Service Form Submit
@@ -1983,7 +2129,7 @@
         document.getElementById('lookupFeedbackBox').innerHTML = '';
       });
 
-      // Quick Roll No Lookup (Self-Only)
+      // Self-Only Roll No Lookup
       document.getElementById('btnQuickLookup').addEventListener('click', handleQuickRollLookup);
       document.getElementById('quickLookupRoll').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -2003,7 +2149,7 @@
         renderTab1();
       });
 
-      // Tab 2 Recruiter Shortlist Filters & Export Actions (Admin Gated)
+      // Tab 2 Shortlisting & Exports
       ['fltMinCgpa', 'fltMin10th', 'fltMin12th', 'fltMaxBacklogs', 'fltBranch', 'fltBatch', 'fltKeyword', 'fltVerifiedOnly'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -2026,7 +2172,7 @@
 
       document.getElementById('btnExportShortlistCsv').addEventListener('click', () => {
         if (!isAdmin()) {
-          openAdminGateModal();
+          openAdminGateModal(2);
           return;
         }
         exportRecruiterShortlistCsv();
@@ -2034,7 +2180,7 @@
 
       document.getElementById('btnCopyEligibleEmails').addEventListener('click', () => {
         if (!isAdmin()) {
-          openAdminGateModal();
+          openAdminGateModal(2);
           return;
         }
         const list = getShortlistedRecords();
@@ -2048,7 +2194,7 @@
 
       document.getElementById('btnCopyResumeSummary').addEventListener('click', () => {
         if (!isAdmin()) {
-          openAdminGateModal();
+          openAdminGateModal(2);
           return;
         }
         const list = getShortlistedRecords();
@@ -2062,14 +2208,14 @@
         copyTextToClipboard(summary, `Copied Resume, LinkedIn & GitHub summary for ${list.length} candidates.`);
       });
 
-      // Tab 3 Audit Search & JSON Backup / Restore
+      // Tab 3 Audit Search, Sample Data & JSON Backup / Restore
       document.getElementById('auditSearchInput').addEventListener('input', () => {
         if (isAdmin()) renderTab3();
       });
 
       document.getElementById('btnExportJsonBackup').addEventListener('click', () => {
         if (!isAdmin()) {
-          openAdminGateModal();
+          openAdminGateModal(3);
           return;
         }
         const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
@@ -2086,7 +2232,7 @@
 
       document.getElementById('inputRestoreJsonFile').addEventListener('change', (e) => {
         if (!isAdmin()) {
-          openAdminGateModal();
+          openAdminGateModal(3);
           return;
         }
         const file = e.target.files?.[0];
@@ -2110,14 +2256,25 @@
         reader.readAsText(file);
       });
 
+      document.getElementById('btnLoadSampleData').addEventListener('click', async () => {
+        if (!isAdmin()) {
+          openAdminGateModal(3);
+          return;
+        }
+        for (const s of SAMPLE_DATA) {
+          await persistRecord({ ...s, checks: { ...s.checks }, updatedAt: Date.now() });
+        }
+        showToast('Loaded sample student & drive records.');
+      });
+
       document.getElementById('btnClearSampleData').addEventListener('click', async () => {
         if (!isAdmin()) {
-          openAdminGateModal();
+          openAdminGateModal(3);
           return;
         }
         const sampleIds = records.filter(r => r.isSample).map(r => r.id);
         if (sampleIds.length === 0) {
-          showToast('All sample records are already cleared.', 'info');
+          showToast('No sample records present.', 'info');
           return;
         }
         for (const sid of sampleIds) {
@@ -2126,7 +2283,7 @@
         showToast(`Cleared ${sampleIds.length} sample entries.`);
       });
 
-      // Volunteer Audit Drawer Save / Delete / Close
+      // Volunteer Audit Drawer
       document.getElementById('btnCloseAuditDrawer').addEventListener('click', closeVolunteerDrawer);
       document.getElementById('btnCancelAuditDrawer').addEventListener('click', closeVolunteerDrawer);
       document.getElementById('volunteerAuditDrawer').addEventListener('click', (e) => {
@@ -2173,72 +2330,28 @@
         showToast(`Deleted entry for ${target.name} (${target.company}).`, 'info');
       });
 
-      document.getElementById('btnClearSampleData').addEventListener('click', async () => {
-        const sampleIds = records.filter(r => r.isSample).map(r => r.id);
-        if (sampleIds.length === 0) {
-          showToast('All sample records are already cleared.', 'info');
-          return;
-        }
-        for (const sid of sampleIds) {
-          await removeRecord(sid);
-        }
-        showToast(`Cleared ${sampleIds.length} sample entries.`);
-      });
-
-      // Volunteer Audit Drawer Save / Delete / Close
-      document.getElementById('btnCloseAuditDrawer').addEventListener('click', closeVolunteerDrawer);
-      document.getElementById('volunteerAuditDrawer').addEventListener('click', (e) => {
-        if (e.target.id === 'volunteerAuditDrawer') closeVolunteerDrawer();
-      });
-
-      document.getElementById('btnSaveAuditDrawer').addEventListener('click', async () => {
-        if (!activeDrawerId) return;
-        const existing = records.find(r => r.id === activeDrawerId);
-        if (!existing) return;
-
-        const updatedChecks = { ...(existing.checks || {}) };
-        document.querySelectorAll('[data-drawer-ms]').forEach(cb => {
-          updatedChecks[cb.getAttribute('data-drawer-ms')] = cb.checked;
-        });
-
-        const updated = {
-          ...existing,
-          cgpa: parseFloat(document.getElementById('edCgpa').value) || 0,
-          tenthPct: parseFloat(document.getElementById('edTenth').value) || 0,
-          twelfthPct: parseFloat(document.getElementById('edTwelfth').value) || 0,
-          backlogs: parseInt(document.getElementById('edBacklogs').value, 10) || 0,
-          company: document.getElementById('edCompany').value.trim(),
-          jobRole: document.getElementById('edJobRole').value.trim(),
-          appStatus: document.getElementById('edAppStatus').value,
-          skills: document.getElementById('edSkills').value.trim(),
-          checks: updatedChecks,
-          verifiedByTnP: document.getElementById('edVerifiedByTnP').checked,
-          volunteer: document.getElementById('edVolunteer').value,
-          remarks: document.getElementById('edRemarks').value.trim()
-        };
-
-        await persistRecord(updated);
-        closeVolunteerDrawer();
-        showToast(`Saved audit changes for ${updated.name}.`);
-      });
-
-      document.getElementById('btnDeleteEntry').addEventListener('click', async () => {
-        if (!activeDrawerId) return;
-        const target = records.find(r => r.id === activeDrawerId);
-      // Cloud Sync / Firebase Setup Modal (Admin Gated)
+      // Cloud Sync / Firebase Setup Modal
       document.getElementById('btnOpenCloudModal').addEventListener('click', () => {
         if (!isAdmin()) {
-          showToast('Admin / T&P login required to view or change Cloud Sync settings.', 'warning');
-          openAdminGateModal();
+          showToast('TPO / Admin PIN unlock required for Cloud Sync setup.', 'warning');
+          openAdminGateModal(3);
           return;
         }
-        const savedCfg = localStorage.getItem(STORAGE_KEY_FB_CFG);
-        if (savedCfg) document.getElementById('firebaseConfigInput').value = savedCfg;
+        try {
+          const savedCfg = localStorage.getItem(STORAGE_KEY_FB_CFG);
+          if (savedCfg) document.getElementById('firebaseConfigInput').value = savedCfg;
+        } catch (e) {}
         document.getElementById('cloudSetupModal').classList.remove('hidden');
       });
 
       document.getElementById('btnCloseCloudModal').addEventListener('click', () => {
         document.getElementById('cloudSetupModal').classList.add('hidden');
+      });
+
+      document.getElementById('cloudSetupModal').addEventListener('click', (e) => {
+        if (e.target.id === 'cloudSetupModal') {
+          document.getElementById('cloudSetupModal').classList.add('hidden');
+        }
       });
 
       document.getElementById('btnSaveCloudConfig').addEventListener('click', async () => {
@@ -2247,9 +2360,11 @@
           const parsed = JSON.parse(raw);
           const ok = await connectFirebase(parsed);
           if (ok) {
-            localStorage.setItem(STORAGE_KEY_FB_CFG, JSON.stringify(parsed, null, 2));
+            try {
+              localStorage.setItem(STORAGE_KEY_FB_CFG, JSON.stringify(parsed, null, 2));
+            } catch (e) {}
             document.getElementById('cloudSetupModal').classList.add('hidden');
-            showToast('Connected to Firebase Firestore Live Cloud Sync!');
+            showToast('Connected to Firebase Firestore Cloud Sync!');
           } else {
             showToast('Could not connect with provided Firebase config.', 'warning');
           }
@@ -2259,7 +2374,9 @@
       });
 
       document.getElementById('btnDisconnectCloud').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY_FB_CFG);
+        try {
+          localStorage.removeItem(STORAGE_KEY_FB_CFG);
+        } catch (e) {}
         if (unsubscribeSnapshot) {
           unsubscribeSnapshot();
           unsubscribeSnapshot = null;
@@ -2272,35 +2389,49 @@
       });
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
+    function initApp() {
       loadLocalRecords();
-      // Default to restricted 'student' role unless explicitly unlocked in this browser session
-      const savedRole = localStorage.getItem(STORAGE_KEY_ROLE);
-      currentRole = savedRole === 'admin' ? 'admin' : 'student';
+      try {
+        const savedRole = localStorage.getItem(STORAGE_KEY_ROLE);
+        currentRole = savedRole === 'admin' ? 'admin' : 'student';
+      } catch (e) {
+        currentRole = 'student';
+      }
+
+      if (currentRole === 'admin') {
+        activeTab = 2;
+      }
+
       try {
         selfLookupRoll = localStorage.getItem(STORAGE_KEY_LAST_STUDENT_ROLL) || '';
-        if (selfLookupRoll) {
-          document.getElementById('quickLookupRoll').value = selfLookupRoll;
+        const rollEl = document.getElementById('quickLookupRoll');
+        if (selfLookupRoll && rollEl) {
+          rollEl.value = selfLookupRoll;
         }
       } catch (e) {}
 
       bindAllEvents();
       renderAll();
 
-      // Auto-connect Firebase if hardcoded or saved in localStorage
       if (FIREBASE_CONFIG) {
-        await connectFirebase(FIREBASE_CONFIG);
+        connectFirebase(FIREBASE_CONFIG);
       } else {
-        const storedCfg = localStorage.getItem(STORAGE_KEY_FB_CFG);
-        if (storedCfg) {
-          try {
-            await connectFirebase(JSON.parse(storedCfg));
-          } catch (e) {
-            setCloudStatusUI(false, 'Local / Instant Mode');
+        try {
+          const storedCfg = localStorage.getItem(STORAGE_KEY_FB_CFG);
+          if (storedCfg) {
+            connectFirebase(JSON.parse(storedCfg));
           }
+        } catch (e) {
+          setCloudStatusUI(false, 'Local / Instant Mode');
         }
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
