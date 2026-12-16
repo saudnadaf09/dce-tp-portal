@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darbhanga College of Engineering (DCE Darbhanga) — Training &amp; Placement (TPO) Cell</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07142b',
+              900: '#0b1f3a',
+              800: '#13315c',
+              700: '#1c447a'
+            },
+            saffron: {
+              600: '#d97706',
+              500: '#f59e0b',
+              100: '#fef3c7',
+              50: '#fffbeb'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .modal-backdrop {
+      display: none;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .drawer-backdrop {
+      display: none;
+    }
+    .drawer-backdrop.open {
+      display: flex;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-navy-900 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Top Institutional Attribution Bar -->
+  <div class="bg-navy-950 text-slate-200 border-b border-navy-800 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+        <span class="inline-block px-2 py-0.5 rounded bg-saffron-500/20 text-saffron-100 border border-saffron-400/30 font-semibold tracking-wide">
+          DSTTE &bull; GOVT. OF BIHAR
+        </span>
+        <span class="text-slate-300 break-words">
+          Department of Science, Technology &amp; Technical Education, Govt. of Bihar &bull; Darbhanga College of Engineering (DCE Darbhanga)
+        </span>
+      </div>
+      <div class="text-slate-300 sm:text-right break-words">
+        Portal Developer &amp; Volunteer Lead: <strong class="text-white font-semibold">Saud Nadaf</strong> &mdash; B.Tech CSE (Cyber Security), T&amp;P Cell, DCE Darbhanga
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & RBAC Strip -->
+  <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-saffron-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 8v6" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white leading-snug break-words">
+                Darbhanga College of Engineering (DCE Darbhanga)
+              </h1>
+              <span class="px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-saffron-500 text-navy-950">
+                Training &amp; Placement (TPO) Cell
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 break-words">
+              Mabbi, P.O. Lalbagh, Darbhanga &ndash; 846005, Bihar &bull; Official Website:
+              <a href="https://www.dce-darbhanga.org/" target="_blank" rel="noopener noreferrer" class="underline text-saffron-200 hover:text-white">www.dce-darbhanga.org</a>
+              &bull; Placement Portal:
+              <a href="https://www.dce-darbhanga.org/training-placement/" target="_blank" rel="noopener noreferrer" class="underline text-saffron-200 hover:text-white">T&amp;P Cell</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- RBAC Status & Storage Badges -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="rbacStatusBadge"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-amber-400/15 text-amber-200 border-amber-300/40 hover:bg-amber-400/25">
+            <span id="rbacDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="rbacLabel">Student View (Restricted)</span>
+          </button>
+
+          <span
+            id="storageModeBadge"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-slate-100 border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="storageModeText">Local / Instant Mode</span>
+          </span>
+
+          <button
+            type="button"
+            id="lockAllBtn"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition cursor-pointer">
+            Lock Student View
+          </button>
+        </div>
+      </div>
+
+      <!-- Institutional Quick Contact Strip -->
+      <div class="mt-4 pt-3 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-[11px] sm:text-xs text-slate-200">
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 min-w-0">
+          <span class="text-slate-400 block uppercase text-[10px] font-semibold tracking-wider">Principal, DCE Darbhanga</span>
+          <strong id="headerPrincipalName" class="text-white block truncate">Prof. (Dr.) Chandan Kumar</strong>
+          <span id="headerPrincipalPhone" class="text-emerald-300 block">Mobile: 8506949851</span>
+          <a id="headerPrincipalEmail" href="mailto:dcedbg@rediffmail.com" class="text-saffron-200 hover:underline break-all">dcedbg@rediffmail.com</a>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 min-w-0">
+          <span class="text-slate-400 block uppercase text-[10px] font-semibold tracking-wider">Training &amp; Placement Officer (TPO)</span>
+          <strong id="headerTpoName" class="text-white block truncate">Mr. Vivekanand Jha</strong>
+          <span id="headerTpoRole" class="text-slate-300 block text-[11px] truncate">Training &amp; Placement Officer (TPO)</span>
+          <span id="headerTpoPhone" class="text-saffron-200 block">Mobile: 8653309746</span>
+          <span id="headerTpoEmailNote" class="text-slate-300 block text-[11px] break-words">Email: Not publicly visible on screenshot</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 min-w-0">
+          <span class="text-slate-400 block uppercase text-[10px] font-semibold tracking-wider">Joint TPO</span>
+          <strong id="headerJointTpoName" class="text-white block truncate">Mr. Prafulla Chandra</strong>
+          <span id="headerJointTpoRole" class="text-slate-300 block text-[11px] truncate">Joint Training &amp; Placement Officer</span>
+          <span id="headerJointTpoPhone" class="text-emerald-300 block">Mobile: 8797071900</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 min-w-0">
+          <span class="text-slate-400 block uppercase text-[10px] font-semibold tracking-wider">Official College Mail</span>
+          <a id="headerCollegeEmail" href="mailto:dcedbg@rediffmail.com" class="text-white font-semibold hover:underline break-all block">dcedbg@rediffmail.com</a>
+          <span class="text-slate-400 block text-[11px]">DCE Darbhanga Cell</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 min-w-0">
+          <span class="text-slate-400 block uppercase text-[10px] font-semibold tracking-wider">Official Portals</span>
+          <a id="headerCollegeWeb" href="https://www.dce-darbhanga.org/" target="_blank" rel="noopener noreferrer" class="text-saffron-200 hover:underline block truncate">https://www.dce-darbhanga.org/</a>
+          <a id="headerPlacementWeb" href="https://www.dce-darbhanga.org/training-placement/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline block truncate">Placement Cell Portal &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Portal Sections" class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-tab="tab-student"
+          id="tabBtn-student"
+          class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-navy-950 shadow">
+          <span>1. Student Drive Form &amp; My Status</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-recruiter"
+          id="tabBtn-recruiter"
+          class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10">
+          <span id="lockIcon-recruiter" class="text-amber-300">&#128274;</span>
+          <span>2. Drive Shortlisting &amp; Export</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-audit"
+          id="tabBtn-audit"
+          class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10">
+          <span id="lockIcon-audit" class="text-amber-300">&#128274;</span>
+          <span>3. Volunteer Audit &amp; Analytics</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-about"
+          id="tabBtn-about"
+          class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10">
+          <span>4. About DCE TPO &amp; Developer</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 max-w-sm w-[calc(100%-2rem)] hidden no-print">
+    <div id="toastCard" class="rounded-xl px-4 py-3 shadow-xl border text-xs sm:text-sm font-medium flex items-start justify-between gap-3 bg-navy-950 text-white border-navy-700">
+      <span id="toastMessage" class="break-words"></span>
+      <button type="button" id="toastCloseBtn" class="text-slate-300 hover:text-white font-bold leading-none cursor-pointer">&times;</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+
+    <!-- =====================================================================
+         TAB 1: STUDENT DRIVE FORM & SELF-ONLY ROLL NUMBER LOOKUP
+    ====================================================================== -->
+    <section id="tab-student" class="tab-panel active space-y-6">
+
+      <!-- Privacy & Admin Gate Hero Card -->
+      <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-5 sm:p-6 shadow-md border border-navy-700/60">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl min-w-0">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-wider text-saffron-200">
+              <span>60-Second Student Drive Intake &bull; Role-Based Access Protected</span>
+            </div>
+            <p class="text-xs text-emerald-300 font-medium">
+              Privacy Mode Active: Batch roster, analytics, and other students&rsquo; records are hidden in Student View.
+            </p>
+            <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white">
+              Submit Your Academic, Resume, LinkedIn, GitHub &amp; Target Company Details
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Placement drive ke liye apna complete profile submit karein. Apna Resume Google Drive Link (Public View), LinkedIn, GitHub, aur jis company mein apply kar rahe hain uska Company Name aur Exact Job Role manually fill karein. Aap sirf <strong class="text-white">apne Roll Number</strong> se apna submitted record dekh aur update kar sakte hain.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+            <button
+              type="button"
+              id="openTpoLoginHeroBtn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-saffron-500 hover:bg-saffron-400 text-navy-950 shadow transition cursor-pointer">
+              <span>&#128272; TPO / Admin Login</span>
+            </button>
+            <button
+              type="button"
+              id="openAuditLoginHeroBtn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow transition cursor-pointer">
+              <span>&#128737; Volunteer Audit Login</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Registration / Update Form -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 id="formHeadingTitle" class="text-base sm:text-lg font-bold text-navy-950">
+              Student Drive Profile &amp; Application Form
+            </h3>
+            <p class="text-xs text-slate-500">
+              All fields marked <span class="text-rose-600 font-semibold">*</span> are required for recruiter shortlisting.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="editingRecordBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+              Updating Existing Record
+            </span>
+            <button
+              type="button"
+              id="resetFormBtn"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition cursor-pointer">
+              Reset Form
+            </button>
+          </div>
+        </div>
+
+        <form id="studentDriveForm" class="p-4 sm:p-6 space-y-6" novalidate>
+          <input type="hidden" id="editingOriginalRoll" value="" />
+
+          <!-- Section A -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+              <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">A</span>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-navy-900">
+                Section A &mdash; Academic &amp; Eligibility Details
+              </h4>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label for="fullName" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Full Name (As per University Records) <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  required
+                  placeholder="e.g. Saud Nadaf"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+              </div>
+
+              <div>
+                <label for="rollNo" class="block text-xs font-semibold text-slate-700 mb-1">
+                  University Registration / Roll No <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="rollNo"
+                  required
+                  placeholder="e.g. 23105129001"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+              </div>
+
+              <div>
+                <label for="branch" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Branch / Department <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="branch"
+                  required
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800">
+                  <option value="B.Tech CSE (Cyber Security)">B.Tech CSE (Cyber Security)</option>
+                  <option value="B.Tech Computer Science & Engineering">B.Tech Computer Science &amp; Engineering</option>
+                  <option value="B.Tech Electronics & Communication Engg.">B.Tech Electronics &amp; Communication Engg.</option>
+                  <option value="B.Tech Electrical Engineering">B.Tech Electrical Engineering</option>
+                  <option value="B.Tech Mechanical Engineering">B.Tech Mechanical Engineering</option>
+                  <option value="B.Tech Civil Engineering">B.Tech Civil Engineering</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="batchYear" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Batch / Passing Year <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="batchYear"
+                  required
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800">
+                  <option value="2026">2026</option>
+                  <option value="2027" selected>2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="genderCategory" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Gender / Category (Optional)
+                </label>
+                <select
+                  id="genderCategory"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800">
+                  <option value="Prefer not to disclose">Prefer not to disclose</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5 sm:col-span-2 lg:col-span-1 xl:col-span-1">
+                <div>
+                  <label for="cgpa" class="block text-xs font-semibold text-slate-700 mb-1">
+                    CGPA <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="10"
+                    id="cgpa"
+                    required
+                    placeholder="8.50"
+                    class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label for="tenthPct" class="block text-xs font-semibold text-slate-700 mb-1">
+                    10th % <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    id="tenthPct"
+                    required
+                    placeholder="88.4"
+                    class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label for="interPct" class="block text-xs font-semibold text-slate-700 mb-1">
+                    12th/Dip % <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    id="interPct"
+                    required
+                    placeholder="86.0"
+                    class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label for="backlogs" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Backlogs <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="30"
+                    id="backlogs"
+                    required
+                    value="0"
+                    class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section B -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+              <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">B</span>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-navy-900">
+                Section B &mdash; Contact &amp; Digital Links (Essential for Drives)
+              </h4>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1">
+                  WhatsApp / Mobile Number <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  required
+                  placeholder="e.g. 9876543210"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1">
+                  College / Personal Email ID <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  placeholder="student@dce-darbhanga.org"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+            </div>
+
+            <div>
+              <label for="resumeLink" class="block text-xs font-semibold text-slate-700 mb-1">
+                Resume Google Drive Link (PDF) <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="url"
+                id="resumeLink"
+                required
+                placeholder="https://drive.google.com/file/d/..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              <p class="mt-1.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+                Ensure link access is set to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> so recruiters can open your PDF immediately.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="linkedinUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                  LinkedIn Profile URL <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="url"
+                  id="linkedinUrl"
+                  required
+                  placeholder="https://www.linkedin.com/in/..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <div>
+                <label for="githubUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                  GitHub Profile URL <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="url"
+                  id="githubUrl"
+                  required
+                  placeholder="https://github.com/username"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <div>
+                <label for="portfolioUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Portfolio / LeetCode / TryHackMe
+                </label>
+                <input
+                  type="url"
+                  id="portfolioUrl"
+                  placeholder="https://yourportfolio.dev"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section C -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+              <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">C</span>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-navy-900">
+                Section C &mdash; Technical Stack &amp; Target Company / Job Role (Manual Entry)
+              </h4>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="skillsInput" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Core Skills &amp; Tech Stack (Comma-Separated) <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="skillsInput"
+                  required
+                  placeholder="e.g. Python, C++, React, Network Security, Burp Suite, SQL"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <div>
+                <label for="primaryDomain" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Primary Domain <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="primaryDomain"
+                  required
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                  <option value="Cyber Security / SOC / VAPT">Cyber Security / SOC / VAPT</option>
+                  <option value="Software Development (SDE / Full-Stack)">Software Development (SDE / Full-Stack)</option>
+                  <option value="AI / Machine Learning / Data">AI / Machine Learning / Data</option>
+                  <option value="Cloud / DevOps / Infrastructure">Cloud / DevOps / Infrastructure</option>
+                  <option value="Core Engineering (ECE / EE / ME / CE)">Core Engineering (ECE / EE / ME / CE)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="targetCompany" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Target Company Name (Manual) <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="targetCompany"
+                  required
+                  placeholder="e.g. Cisco, TCS, Infosys, Palo Alto"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <div>
+                <label for="targetRole" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Target Job Profile / Role (Manual) <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="targetRole"
+                  required
+                  placeholder="e.g. SOC Analyst L1, SDE-1, GET, Cyber Intern"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+
+              <div>
+                <label for="driveStatus" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Application / Drive Status <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="driveStatus"
+                  required
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                  <option value="Ready to Apply">Ready to Apply</option>
+                  <option value="Applied">Applied</option>
+                  <option value="Assessment Cleared">Assessment Cleared</option>
+                  <option value="Shortlisted">Shortlisted</option>
+                  <option value="Interview Scheduled">Interview Scheduled</option>
+                  <option value="Selected / Offer">Selected / Offer</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="jdNotes" class="block text-xs font-semibold text-slate-700 mb-1">
+                Role Requirements / JD Notes / Certifications
+              </label>
+              <textarea
+                id="jdNotes"
+                rows="2"
+                placeholder="Mention role-specific skills, certifications (e.g., CEH, CCNA, AWS), or JD eligibility requirements..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+            </div>
+          </div>
+
+          <!-- Submit Bar -->
+          <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p class="text-xs text-slate-500">
+              Your profile &amp; links will be saved securely and available to the DCE Darbhanga T&amp;P Cell during recruitment drives.
+            </p>
+            <button
+              type="submit"
+              id="submitDriveBtn"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-navy-900 hover:bg-navy-800 text-white shadow transition cursor-pointer">
+              <span>&#10003; Submit Drive Profile &amp; Application</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Self-Only Roll Number Lookup Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-navy-950">
+              Check My Record (By Roll No)
+            </h3>
+            <p class="text-xs text-slate-500">
+              Apni submitted details aur verification status dekhne ya update karne ke liye apna exact University Roll No enter karein. Doosre students ka data yahan expose nahi hota.
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Self-Only Lookup
+          </span>
+        </div>
+
+        <form id="selfLookupForm" class="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            id="lookupRollInput"
+            placeholder="Enter your exact Roll No (e.g. 23105129001)"
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer shrink-0">
+            Find My Record
+          </button>
+          <button
+            type="button"
+            id="clearLookupBtn"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer shrink-0">
+            Clear
+          </button>
+        </form>
+
+        <div id="selfLookupResult" class="pt-2">
+          <p class="text-xs text-slate-400 italic">
+            Enter your exact Roll Number above to view your personal submission status.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: DRIVE SHORTLISTING & EXPORT (TPO / ADMIN PASSCODE PROTECTED)
+    ====================================================================== -->
+    <section id="tab-recruiter" class="tab-panel space-y-6">
+      <div id="recruiterLockedNotice" class="bg-white rounded-2xl shadow-sm border border-amber-300 p-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl font-bold">
+          &#128274;
+        </div>
+        <h3 class="text-lg font-bold text-navy-950">TPO / Admin Authentication Required</h3>
+        <p class="text-sm text-slate-600 max-w-lg mx-auto">
+          Drive shortlisting, batch filtering, CSV exports, and student directory controls are restricted to authorized Training &amp; Placement Cell personnel.
+        </p>
+        <button
+          type="button"
+          data-open-role="tpo"
+          data-target-tab="tab-recruiter"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white cursor-pointer">
+          Unlock TPO / Admin Mode
+        </button>
+      </div>
+
+      <div id="recruiterUnlockedContent" class="hidden space-y-6">
+        <!-- KPI Summary Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Total Registered</p>
+            <p id="kpiTotalStudents" class="text-2xl sm:text-3xl font-bold text-navy-950 mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">All drive entries</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Shortlisted / Offers</p>
+            <p id="kpiShortlisted" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Shortlisted &amp; selected</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Verified Profiles</p>
+            <p id="kpiVerified" class="text-2xl sm:text-3xl font-bold text-navy-800 mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">T&amp;P audited</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Average CGPA</p>
+            <p id="kpiAvgCgpa" class="text-2xl sm:text-3xl font-bold text-saffron-600 mt-1">0.00</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Filtered cohort CGPA</p>
+          </div>
+        </div>
+
+        <!-- Filter & Export Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-950">Drive Shortlisting, Filters &amp; Exports</h3>
+              <p class="text-xs text-slate-500">Filter candidates by CGPA, backlogs, branch, domain, target company/role, or skills.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button
+                type="button"
+                id="exportCsvBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition cursor-pointer">
+                Export Filtered CSV
+              </button>
+              <button
+                type="button"
+                id="copyEmailsBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer">
+                Copy Emails
+              </button>
+              <button
+                type="button"
+                id="copyResumeSummaryBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition cursor-pointer">
+                Copy Resume &amp; Link Sheet
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div class="lg:col-span-2">
+              <label for="filterSearch" class="block text-xs font-semibold text-slate-600 mb-1">Search Name / Roll / Company / Role / Skills</label>
+              <input
+                type="text"
+                id="filterSearch"
+                placeholder="Type keyword..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+
+            <div>
+              <label for="filterBranch" class="block text-xs font-semibold text-slate-600 mb-1">Branch</label>
+              <select id="filterBranch" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                <option value="">All Branches</option>
+                <option value="B.Tech CSE (Cyber Security)">B.Tech CSE (Cyber Security)</option>
+                <option value="B.Tech Computer Science & Engineering">B.Tech CSE</option>
+                <option value="B.Tech Electronics & Communication Engg.">B.Tech ECE</option>
+                <option value="B.Tech Electrical Engineering">B.Tech EE</option>
+                <option value="B.Tech Mechanical Engineering">B.Tech ME</option>
+                <option value="B.Tech Civil Engineering">B.Tech CE</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterMinCgpa" class="block text-xs font-semibold text-slate-600 mb-1">Min CGPA</label>
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                max="10"
+                id="filterMinCgpa"
+                placeholder="e.g. 7.5"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+
+            <div>
+              <label for="filterMaxBacklogs" class="block text-xs font-semibold text-slate-600 mb-1">Max Backlogs</label>
+              <select id="filterMaxBacklogs" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                <option value="">Any Backlogs</option>
+                <option value="0">0 Backlogs Only</option>
+                <option value="1">Up to 1 Backlog</option>
+                <option value="2">Up to 2 Backlogs</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterStatus" class="block text-xs font-semibold text-slate-600 mb-1">Drive Status</label>
+              <select id="filterStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                <option value="">All Statuses</option>
+                <option value="Ready to Apply">Ready to Apply</option>
+                <option value="Applied">Applied</option>
+                <option value="Assessment Cleared">Assessment Cleared</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Selected / Offer">Selected / Offer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              id="resetFiltersBtn"
+              class="text-xs font-semibold text-navy-800 hover:underline cursor-pointer">
+              Reset All Filters
+            </button>
+          </div>
+
+          <!-- Shortlist Table -->
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+              <thead class="bg-navy-950 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-3.5 py-3">Student &amp; Roll</th>
+                  <th class="px-3.5 py-3">Branch &amp; Batch</th>
+                  <th class="px-3.5 py-3">CGPA / Backlogs</th>
+                  <th class="px-3.5 py-3">Target Company &amp; Role</th>
+                  <th class="px-3.5 py-3">Links &amp; Skills</th>
+                  <th class="px-3.5 py-3">Status &amp; Audit</th>
+                  <th class="px-3.5 py-3 text-right no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shortlistTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TPO / Admin Persistent Passcode Management -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-950">
+                TPO / Admin Persistent Passcode Management
+              </h3>
+              <p class="text-xs text-slate-500">
+                Update or reset the persistent passcode used for TPO / Admin Drive Shortlisting access.
+              </p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-900 border border-navy-200">
+              Persistent Local Storage
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="tpoChangePasscodeForm" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Update TPO / Admin Passcode</h4>
+              <div>
+                <label for="tpoCurrentPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Current TPO / Admin Passcode</label>
+                <input
+                  type="password"
+                  id="tpoCurrentPasscode"
+                  required
+                  autocomplete="current-password"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div>
+                <label for="tpoNewPasscode" class="block text-xs font-semibold text-slate-700 mb-1">New Passcode (min. 6 characters)</label>
+                <input
+                  type="password"
+                  id="tpoNewPasscode"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div>
+                <label for="tpoConfirmPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Confirm New Passcode</label>
+                <input
+                  type="password"
+                  id="tpoConfirmPasscode"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer">
+                Save TPO / Admin Passcode
+              </button>
+            </form>
+
+            <form id="tpoResetPasscodeForm" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+              <div class="space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Reset TPO / Admin Default Passcode</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Verify your current TPO / Admin passcode to restore its default persistent passcode in browser storage.
+                </p>
+                <div>
+                  <label for="tpoResetVerifyPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Verify Current Passcode</label>
+                  <input
+                    type="password"
+                    id="tpoResetVerifyPasscode"
+                    required
+                    autocomplete="current-password"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white transition cursor-pointer">
+                Reset TPO / Admin Passcode
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: VOLUNTEER AUDIT & ANALYTICS (SEPARATE PERSISTENT PASSCODE)
+    ====================================================================== -->
+    <section id="tab-audit" class="tab-panel space-y-6">
+      <div id="auditLockedNotice" class="bg-white rounded-2xl shadow-sm border border-amber-300 p-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl font-bold">
+          &#128274;
+        </div>
+        <h3 class="text-lg font-bold text-navy-950">Volunteer Audit &amp; Analytics Authentication Required</h3>
+        <p class="text-sm text-slate-600 max-w-lg mx-auto">
+          Volunteer readiness auditing, institutional directory settings, analytics, and JSON backup controls use a dedicated persistent Volunteer Audit passcode.
+        </p>
+        <button
+          type="button"
+          data-open-role="audit"
+          data-target-tab="tab-audit"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white cursor-pointer">
+          Unlock Volunteer Audit &amp; Analytics
+        </button>
+      </div>
+
+      <div id="auditUnlockedContent" class="hidden space-y-6">
+        <!-- Branch & Domain Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+            <h3 class="text-base font-bold text-navy-950 mb-3">Branch-Wise Student Distribution</h3>
+            <div id="branchAnalyticsList" class="space-y-2.5 text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+            <h3 class="text-base font-bold text-navy-950 mb-3">Domain &amp; Readiness Summary</h3>
+            <div id="domainAnalyticsList" class="space-y-2.5 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Institutional Leadership & Contact Directory Editor -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-950">
+                DCE Darbhanga Official Directory &amp; Contact Settings
+              </h3>
+              <p class="text-xs text-slate-500">
+                Update Principal name/mobile/email, TPO Officer name/mobile/email note, Joint TPO name/mobile, official college email, website, or placement portal URL displayed across the portal.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="resetDirectoryBtn"
+              class="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer">
+              Restore Official Defaults
+            </button>
+          </div>
+
+          <form id="directorySettingsForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="dirPrincipalName" class="block text-xs font-semibold text-slate-700 mb-1">1. College Principal Name</label>
+              <input type="text" id="dirPrincipalName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirPrincipalPhone" class="block text-xs font-semibold text-slate-700 mb-1">Principal Mobile Number</label>
+              <input type="text" id="dirPrincipalPhone" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirPrincipalEmail" class="block text-xs font-semibold text-slate-700 mb-1">Principal Official Email</label>
+              <input type="email" id="dirPrincipalEmail" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirTpoName" class="block text-xs font-semibold text-slate-700 mb-1">2. TPO Officer Name</label>
+              <input type="text" id="dirTpoName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirTpoDesignation" class="block text-xs font-semibold text-slate-700 mb-1">TPO Designation</label>
+              <input type="text" id="dirTpoDesignation" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirTpoPhone" class="block text-xs font-semibold text-slate-700 mb-1">TPO Mobile Number</label>
+              <input type="text" id="dirTpoPhone" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirTpoEmailStatus" class="block text-xs font-semibold text-slate-700 mb-1">TPO Email Status Note</label>
+              <input type="text" id="dirTpoEmailStatus" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirJointTpoName" class="block text-xs font-semibold text-slate-700 mb-1">3. Joint TPO Name</label>
+              <input type="text" id="dirJointTpoName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirJointTpoDesignation" class="block text-xs font-semibold text-slate-700 mb-1">Joint TPO Designation</label>
+              <input type="text" id="dirJointTpoDesignation" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirJointTpoPhone" class="block text-xs font-semibold text-slate-700 mb-1">Joint TPO Mobile Number</label>
+              <input type="text" id="dirJointTpoPhone" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirCollegeEmail" class="block text-xs font-semibold text-slate-700 mb-1">DCE College Official Email</label>
+              <input type="email" id="dirCollegeEmail" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="dirCollegeWeb" class="block text-xs font-semibold text-slate-700 mb-1">DCE College Website URL</label>
+              <input type="url" id="dirCollegeWeb" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-4">
+              <label for="dirPlacementWeb" class="block text-xs font-semibold text-slate-700 mb-1">DCE Placement Portal URL</label>
+              <input type="url" id="dirPlacementWeb" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
+              <button
+                type="submit"
+                class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer">
+                Save Institutional Directory
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Dedicated Volunteer Audit & Analytics Passcode Management -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-950">
+                Volunteer Audit &amp; Analytics Persistent Passcode Management
+              </h3>
+              <p class="text-xs text-slate-500">
+                Separate persistent passcode dedicated exclusively to Volunteer Audit &amp; Analytics access.
+              </p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              Dedicated Audit Key
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="auditChangePasscodeForm" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Update Volunteer Audit Passcode</h4>
+              <div>
+                <label for="auditCurrentPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Current Volunteer Audit Passcode</label>
+                <input
+                  type="password"
+                  id="auditCurrentPasscode"
+                  required
+                  autocomplete="current-password"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div>
+                <label for="auditNewPasscode" class="block text-xs font-semibold text-slate-700 mb-1">New Passcode (min. 6 characters)</label>
+                <input
+                  type="password"
+                  id="auditNewPasscode"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div>
+                <label for="auditConfirmPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Confirm New Passcode</label>
+                <input
+                  type="password"
+                  id="auditConfirmPasscode"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer">
+                Save Volunteer Audit Passcode
+              </button>
+            </form>
+
+            <form id="auditResetPasscodeForm" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+              <div class="space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Reset Volunteer Audit Default Passcode</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Verify your current Volunteer Audit passcode to restore its default persistent passcode in browser storage.
+                </p>
+                <div>
+                  <label for="auditResetVerifyPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Verify Current Audit Passcode</label>
+                  <input
+                    type="password"
+                    id="auditResetVerifyPasscode"
+                    required
+                    autocomplete="current-password"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white transition cursor-pointer">
+                Reset Volunteer Audit Passcode
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Backup, Restore & Optional Cloud Sync -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-950">Data Backup, Restore &amp; Optional Cloud Sync</h3>
+              <p class="text-xs text-slate-500">Export/import JSON snapshots or connect an optional Firebase Firestore configuration with automatic local storage fallback.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button
+                type="button"
+                id="loadSampleDataBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                Load Sample Records
+              </button>
+              <button
+                type="button"
+                id="exportJsonBtn"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer">
+                Backup JSON
+              </button>
+              <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 transition cursor-pointer">
+                <span>Restore JSON</span>
+                <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="firebaseConfigInput" class="block text-xs font-semibold text-slate-700">
+              Optional Firebase Config JSON (Leave blank for Local Storage Mode)
+            </label>
+            <textarea
+              id="firebaseConfigInput"
+              rows="3"
+              placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="saveFirebaseConfigBtn"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-white transition cursor-pointer">
+                Save Storage Preference
+              </button>
+              <button
+                type="button"
+                id="clearAllRecordsBtn"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
+                Clear All Student Records
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: ABOUT DCE DARBHANGA TPO CELL & DEVELOPER ATTRIBUTION
+    ====================================================================== -->
+    <section id="tab-about" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-5 sm:px-6 py-5 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-saffron-500 text-navy-950 text-[11px] font-bold uppercase tracking-wider mb-2">
+            Institutional &amp; Developer Profile
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold">About Training &amp; Placement Cell &mdash; DCE Darbhanga</h2>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1">
+            Department of Science, Technology &amp; Technical Education (DSTTE), Government of Bihar
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- College & TPO Info -->
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-navy-950 border-b border-slate-100 pb-2">
+              Darbhanga College of Engineering (DCE Darbhanga)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Darbhanga College of Engineering (DCE), Darbhanga is a premier government engineering institute functioning under the Department of Science, Technology &amp; Technical Education (DSTTE), Government of Bihar, and affiliated with Bihar Engineering University (BEU), Patna. The Training &amp; Placement Cell bridges academia and industry through structured campus recruitment drives, internships, technical readiness audits, and recruiter coordination.
+            </p>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm">
+              <div class="space-y-1.5">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">1. College Principal:</span>
+                  <strong id="aboutPrincipalName" class="text-navy-950">Prof. (Dr.) Chandan Kumar</strong>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">Principal Mobile:</span>
+                  <strong id="aboutPrincipalPhone" class="text-emerald-700">8506949851</strong>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">Principal Official Email:</span>
+                  <a id="aboutPrincipalEmail" href="mailto:dcedbg@rediffmail.com" class="text-navy-800 font-semibold hover:underline break-all">dcedbg@rediffmail.com</a>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">2. Training &amp; Placement Officer (TPO):</span>
+                  <strong id="aboutTpoName" class="text-navy-950">Mr. Vivekanand Jha</strong>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">TPO Designation:</span>
+                  <span id="aboutTpoDesignation" class="text-slate-700 font-medium">Training &amp; Placement Officer (TPO)</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">TPO Mobile:</span>
+                  <strong id="aboutTpoPhone" class="text-navy-950">8653309746</strong>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">TPO Email:</span>
+                  <span id="aboutTpoEmailNote" class="text-slate-700 font-medium text-right">Not publicly visible on screenshot</span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">3. Joint Training &amp; Placement Officer:</span>
+                  <strong id="aboutJointTpoName" class="text-navy-950">Mr. Prafulla Chandra</strong>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">Joint TPO Designation:</span>
+                  <span id="aboutJointTpoDesignation" class="text-slate-700 font-medium">Joint Training &amp; Placement Officer</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">Joint TPO Mobile:</span>
+                  <strong id="aboutJointTpoPhone" class="text-emerald-700">8797071900</strong>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200 space-y-2">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">DCE College Official Mail:</span>
+                  <a id="aboutCollegeEmail" href="mailto:dcedbg@rediffmail.com" class="text-navy-800 font-semibold hover:underline break-all">dcedbg@rediffmail.com</a>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">Official College Website:</span>
+                  <a id="aboutCollegeWeb" href="https://www.dce-darbhanga.org/" target="_blank" rel="noopener noreferrer" class="text-navy-800 font-semibold hover:underline break-all">https://www.dce-darbhanga.org/</a>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <span class="text-slate-500 font-medium">Placement Cell Link:</span>
+                  <a id="aboutPlacementWeb" href="https://www.dce-darbhanga.org/training-placement/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold hover:underline break-all">https://www.dce-darbhanga.org/training-placement/</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Developer & Volunteer Lead Info -->
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-navy-950 border-b border-slate-100 pb-2">
+              Portal Architect &amp; T&amp;P Cell Volunteer Lead
+            </h3>
+            <div class="rounded-xl bg-navy-950 text-white p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h4 class="text-lg font-bold text-white">Saud Nadaf</h4>
+                  <p class="text-xs text-saffron-300 font-semibold">
+                    Volunteer, Training &amp; Placement (TPO) Cell &bull; DCE Darbhanga
+                  </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 border border-white/15">
+                  B.Tech CSE (Cyber Security)
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Designed, engineered, and maintained this centralized Role-Based Access Controlled (RBAC) placement intake, shortlisting, and student readiness audit portal to streamline campus drive operations for students, faculty coordinators, and visiting recruiters at Darbhanga College of Engineering.
+              </p>
+
+              <div class="pt-2 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div>
+                  <span class="text-slate-400 block">Specialization</span>
+                  <span class="text-white font-medium">Cyber Security, AppSec &amp; Full-Stack Systems</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block">GitHub Profile</span>
+                  <a href="https://github.com/saudnadaf09" target="_blank" rel="noopener noreferrer" class="text-saffron-300 hover:underline font-medium">
+                    github.com/saudnadaf09 &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs text-slate-600">
+              <h4 class="font-bold text-navy-950 text-xs uppercase tracking-wider">Portal Security &amp; Governance Architecture</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Strict Student Privacy:</strong> Students can submit profiles and inspect only their own exact University Roll Number record.</li>
+                <li><strong>Dual Persistent Passcode Separation:</strong> Recruiter Shortlisting (TPO/Admin) and Volunteer Audit &amp; Analytics are protected by independent persistent passcodes with zero UI hints.</li>
+                <li><strong>Instant Export &amp; Backup:</strong> One-click recruiter CSV generation, email/resume sheet copying, and offline JSON snapshot recovery.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-navy-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 space-y-2 text-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <strong>Darbhanga College of Engineering (DCE Darbhanga)</strong> &bull; Training &amp; Placement (TPO) Cell &bull; DSTTE, Govt. of Bihar
+        </div>
+        <div>
+          Developed &amp; Managed by: <strong class="text-white">Saud Nadaf</strong> (B.Tech CSE &ndash; Cyber Security, Volunteer &ndash; T&amp;P Cell)
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400 pt-1 border-t border-white/10">
+        <span>Principal: <strong id="footerPrincipalName" class="text-slate-200">Prof. (Dr.) Chandan Kumar</strong> (<span id="footerPrincipalPhone" class="text-slate-200">8506949851</span> &bull; <a id="footerPrincipalEmail" href="mailto:dcedbg@rediffmail.com" class="hover:underline text-slate-200">dcedbg@rediffmail.com</a>)</span>
+        <span>TPO: <strong id="footerTpoName" class="text-slate-200">Mr. Vivekanand Jha</strong> (<span id="footerTpoPhone" class="text-slate-200">8653309746</span>)</span>
+        <span>Joint TPO: <strong id="footerJointTpoName" class="text-slate-200">Mr. Prafulla Chandra</strong> (<span id="footerJointTpoPhone" class="text-slate-200">8797071900</span>)</span>
+        <span>College Mail: <a id="footerCollegeEmail" href="mailto:dcedbg@rediffmail.com" class="hover:underline text-slate-200">dcedbg@rediffmail.com</a></span>
+        <a id="footerCollegeWeb" href="https://www.dce-darbhanga.org/" target="_blank" rel="noopener noreferrer" class="hover:underline text-saffron-300">www.dce-darbhanga.org</a>
+        <a id="footerPlacementWeb" href="https://www.dce-darbhanga.org/training-placement/" target="_blank" rel="noopener noreferrer" class="hover:underline text-emerald-300">Placement Cell</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       ROLE-AWARE PASSCODE & PASSWORD UPDATE MODAL (ZERO HINTS)
+  ====================================================================== -->
+  <div id="passcodeModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+      <div class="px-5 py-4 bg-navy-950 text-white flex items-center justify-between">
+        <div>
+          <h3 id="passcodeModalTitle" class="text-base font-bold">Restricted Access Verification</h3>
+          <p id="passcodeModalSubtitle" class="text-xs text-slate-300">Authorized Personnel Authentication</p>
+        </div>
+        <button type="button" id="closePasscodeModalBtn" class="text-slate-300 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Role Selector inside Modal -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold">
+          <button
+            type="button"
+            id="modalRoleTpoBtn"
+            class="py-2 px-3 rounded-lg bg-navy-900 text-white shadow-xs transition cursor-pointer">
+            TPO / Admin Portal
+          </button>
+          <button
+            type="button"
+            id="modalRoleAuditBtn"
+            class="py-2 px-3 rounded-lg text-slate-700 hover:text-navy-950 transition cursor-pointer">
+            Volunteer Audit
+          </button>
+        </div>
+
+        <!-- Unlock Form -->
+        <form id="unlockRoleForm" class="space-y-3">
+          <div>
+            <label for="rolePasscodeInput" id="rolePasscodeLabel" class="block text-xs font-semibold text-slate-700 mb-1">
+              Enter TPO / Admin Passcode
+            </label>
+            <input
+              type="password"
+              id="rolePasscodeInput"
+              required
+              autocomplete="current-password"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+          </div>
+          <button
+            type="submit"
+            id="unlockSubmitBtn"
+            class="w-full py-2.5 rounded-xl text-sm font-bold bg-navy-900 hover:bg-navy-800 text-white transition cursor-pointer">
+            Unlock Access
+          </button>
+        </form>
+
+        <!-- Toggle Update Passcode Section -->
+        <div class="pt-3 border-t border-slate-200">
+          <button
+            type="button"
+            id="toggleModalUpdatePasscodeBtn"
+            class="text-xs font-semibold text-navy-800 hover:underline cursor-pointer">
+            Update Selected Role Persistent Passcode
+          </button>
+
+          <form id="modalUpdatePasscodeForm" class="hidden mt-3 space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div>
+              <label for="modalCurrentPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Current Passcode</label>
+              <input
+                type="password"
+                id="modalCurrentPasscode"
+                required
+                autocomplete="current-password"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="modalNewPasscode" class="block text-xs font-semibold text-slate-700 mb-1">New Passcode (min. 6 chars)</label>
+              <input
+                type="password"
+                id="modalNewPasscode"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <div>
+              <label for="modalConfirmPasscode" class="block text-xs font-semibold text-slate-700 mb-1">Confirm New Passcode</label>
+              <input
+                type="password"
+                id="modalConfirmPasscode"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition cursor-pointer">
+              Save Persistent Passcode
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VOLUNTEER AUDIT & EDIT DRAWER
+  ====================================================================== -->
+  <div id="auditDrawer" class="drawer-backdrop fixed inset-0 z-50 bg-slate-950/60 justify-end no-print" role="dialog" aria-modal="true" aria-labelledby="auditDrawerTitle">
+    <div class="bg-white w-full max-w-lg h-full overflow-y-auto shadow-2xl border-l border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-6">
+      <div class="space-y-5">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+          <div>
+            <h3 id="auditDrawerTitle" class="text-lg font-bold text-navy-950">Volunteer Readiness Audit</h3>
+            <p id="auditDrawerSubtitle" class="text-xs text-slate-500"></p>
+          </div>
+          <button type="button" id="closeAuditDrawerBtn" class="text-slate-500 hover:text-slate-900 text-2xl font-bold leading-none cursor-pointer">&times;</button>
+        </div>
+
+        <input type="hidden" id="auditRollNoInput" />
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Readiness Checkpoints</h4>
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chkResumeVerified" class="rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
+            <span>Resume PDF verified &amp; publicly accessible</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chkGithubPortfolio" class="rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
+            <span>GitHub / LinkedIn / Portfolio active &amp; complete</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chkEligibilityCheck" class="rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
+            <span>Academic CGPA &amp; backlog eligibility verified</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" id="chkMockInterview" class="rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
+            <span>Drive / mock readiness cleared</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div>
+            <label for="auditDriveStatus" class="block text-xs font-semibold text-slate-700 mb-1">Drive Status</label>
+            <select id="auditDriveStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+              <option value="Ready to Apply">Ready to Apply</option>
+              <option value="Applied">Applied</option>
+              <option value="Assessment Cleared">Assessment Cleared</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview Scheduled">Interview Scheduled</option>
+              <option value="Selected / Offer">Selected / Offer</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy-950 cursor-pointer">
+              <input type="checkbox" id="auditTpVerified" class="rounded border-slate-300 text-navy-900 focus:ring-navy-800" />
+              <span>T&amp;P Cell Verified</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="auditRemarks" class="block text-xs font-semibold text-slate-700 mb-1">Volunteer / TPO Remarks</label>
+          <textarea
+            id="auditRemarks"
+            rows="3"
+            placeholder="Add audit notes, feedback, or drive instructions..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="cancelAuditDrawerBtn"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="saveAuditDrawerBtn"
+          class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 hover:bg-navy-800 text-white cursor-pointer">
+          Save Audit Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        RECORDS: 'dce_tp_portal_records_v2',
+        TPO_PASSCODE: 'dce_tp_admin_passcode_v1',
+        AUDIT_PASSCODE: 'dce_tp_volunteer_audit_passcode_v1',
+        SESSION_TPO: 'dce_tp_session_tpo_unlocked_v1',
+        SESSION_AUDIT: 'dce_tp_session_audit_unlocked_v1',
+        DIRECTORY: 'dce_tp_institutional_directory_v2',
+        FIREBASE_CFG: 'dce_tp_firebase_config_v1'
+      };
+
+      const DEFAULT_PASSCODES = {
+        tpo: 'SaudNadaf@26LECSII10',
+        audit: 'DCEAudit@26Volunteer'
+      };
+
+      const DEFAULT_DIRECTORY = {
+        principalName: 'Prof. (Dr.) Chandan Kumar',
+        principalPhone: '8506949851',
+        principalEmail: 'dcedbg@rediffmail.com',
+        tpoName: 'Mr. Vivekanand Jha',
+        tpoDesignation: 'Training & Placement Officer (TPO)',
+        tpoEmailStatus: 'Not publicly visible on screenshot',
+        tpoPhone: '8653309746',
+        jointTpoName: 'Mr. Prafulla Chandra',
+        jointTpoDesignation: 'Joint Training & Placement Officer',
+        jointTpoPhone: '8797071900',
+        collegeEmail: 'dcedbg@rediffmail.com',
+        collegeWeb: 'https://www.dce-darbhanga.org/',
+        placementWeb: 'https://www.dce-darbhanga.org/training-placement/'
+      };
+
+      const SAMPLE_RECORDS = [
+        {
+          fullName: 'Saud Nadaf',
+          rollNo: '23105129001',
+          branch: 'B.Tech CSE (Cyber Security)',
+          batchYear: '2027',
+          genderCategory: 'Male',
+          cgpa: 8.65,
+          tenthPct: 89.2,
+          interPct: 84.5,
+          backlogs: 0,
+          phone: '9876543210',
+          email: 'saud.cse@dce-darbhanga.org',
+          resumeLink: 'https://drive.google.com/file/d/1example_saud_resume/view',
+          linkedinUrl: 'https://www.linkedin.com/in/saudnadaf',
+          githubUrl: 'https://github.com/saudnadaf09',
+          portfolioUrl: 'https://github.com/saudnadaf09',
+          skills: 'Python, Flask, Scapy, Wireshark, Burp Suite, Linux, Network Security, SQL',
+          primaryDomain: 'Cyber Security / SOC / VAPT',
+          targetCompany: 'Palo Alto Networks',
+          targetRole: 'SOC Analyst L1 / Security Engineer Intern',
+          driveStatus: 'Shortlisted',
+          jdNotes: 'Strong hands-on packet analysis, web security testing, and forensic scripting.',
+          tpVerified: true,
+          checklist: {
+            resumeVerified: true,
+            githubPortfolio: true,
+            eligibilityCheck: true,
+            mockInterview: true
+          },
+          remarks: 'Verified by T&P Cell volunteer audit.',
+          updatedAt: '2026-12-10T10:30:00.000Z'
+        },
+        {
+          fullName: 'Ananya Kumari',
+          rollNo: '23105129014',
+          branch: 'B.Tech CSE (Cyber Security)',
+          batchYear: '2027',
+          genderCategory: 'Female',
+          cgpa: 8.92,
+          tenthPct: 92.4,
+          interPct: 88.0,
+          backlogs: 0,
+          phone: '9123456780',
+          email: 'ananya.cs@dce-darbhanga.org',
+          resumeLink: 'https://drive.google.com/file/d/1example_ananya_resume/view',
+          linkedinUrl: 'https://www.linkedin.com/in/ananyakumari-dce',
+          githubUrl: 'https://github.com/ananya-sec',
+          portfolioUrl: 'https://leetcode.com',
+          skills: 'C++, Python, DSA, OWASP Top 10, SIEM Logs, Docker, SQL',
+          primaryDomain: 'Cyber Security / SOC / VAPT',
+          targetCompany: 'Cisco',
+          targetRole: 'Security & Network Engineer',
+          driveStatus: 'Ready to Apply',
+          jdNotes: 'Eligible for all Tier-1 software & security roles.',
+          tpVerified: true,
+          checklist: {
+            resumeVerified: true,
+            githubPortfolio: true,
+            eligibilityCheck: true,
+            mockInterview: false
+          },
+          remarks: 'Mock interview scheduled.',
+          updatedAt: '2026-12-11T14:15:00.000Z'
+        },
+        {
+          fullName: 'Rohan Kumar Jha',
+          rollNo: '23104129022',
+          branch: 'B.Tech Electronics & Communication Engg.',
+          batchYear: '2027',
+          genderCategory: 'Male',
+          cgpa: 8.15,
+          tenthPct: 86.0,
+          interPct: 82.6,
+          backlogs: 0,
+          phone: '9988776655',
+          email: 'rohan.ece@dce-darbhanga.org',
+          resumeLink: 'https://drive.google.com/file/d/1example_rohan_resume/view',
+          linkedinUrl: 'https://www.linkedin.com/in/rohan-jha-ece',
+          githubUrl: 'https://github.com/rohanjha-ece',
+          portfolioUrl: '',
+          skills: 'Embedded C, C++, Verilog, Microcontroller, Python, IoT',
+          primaryDomain: 'Core Engineering (ECE / EE / ME / CE)',
+          targetCompany: 'Texas Instruments',
+          targetRole: 'Embedded Systems Engineer Intern',
+          driveStatus: 'Applied',
+          jdNotes: 'Interested in embedded firmware and hardware-software co-design.',
+          tpVerified: false,
+          checklist: {
+            resumeVerified: true,
+            githubPortfolio: false,
+            eligibilityCheck: true,
+            mockInterview: false
+          },
+          remarks: 'Pending GitHub project link polish.',
+          updatedAt: '2026-12-12T09:00:00.000Z'
+        }
+      ];
+
+      let activeModalRole = 'tpo';
+      let pendingTargetTab = 'tab-recruiter';
+      let toastTimer = null;
+
+      function ensurePersistentPasscodes() {
+        const tpo = localStorage.getItem(STORAGE_KEYS.TPO_PASSCODE);
+        if (!tpo || !tpo.trim()) {
+          localStorage.setItem(STORAGE_KEYS.TPO_PASSCODE, DEFAULT_PASSCODES.tpo);
+        }
+        const audit = localStorage.getItem(STORAGE_KEYS.AUDIT_PASSCODE);
+        if (!audit || !audit.trim()) {
+          localStorage.setItem(STORAGE_KEYS.AUDIT_PASSCODE, DEFAULT_PASSCODES.audit);
+        }
+      }
+
+      function getRolePasscode(role) {
+        ensurePersistentPasscodes();
+        return role === 'audit'
+          ? localStorage.getItem(STORAGE_KEYS.AUDIT_PASSCODE)
+          : localStorage.getItem(STORAGE_KEYS.TPO_PASSCODE);
+      }
+
+      function setRolePasscode(role, newPasscode) {
+        const cleaned = String(newPasscode || '').trim();
+        const key = role === 'audit' ? STORAGE_KEYS.AUDIT_PASSCODE : STORAGE_KEYS.TPO_PASSCODE;
+        localStorage.setItem(key, cleaned);
+        return cleaned;
+      }
+
+      function isTpoUnlocked() {
+        return sessionStorage.getItem(STORAGE_KEYS.SESSION_TPO) === 'true';
+      }
+
+      function isAuditUnlocked() {
+        return sessionStorage.getItem(STORAGE_KEYS.SESSION_AUDIT) === 'true';
+      }
+
+      function setRoleUnlocked(role, unlocked) {
+        const key = role === 'audit' ? STORAGE_KEYS.SESSION_AUDIT : STORAGE_KEYS.SESSION_TPO;
+        if (unlocked) {
+          sessionStorage.setItem(key, 'true');
+        } else {
+          sessionStorage.removeItem(key);
+        }
+        syncRbacUi();
+      }
+
+      function lockAllRoles() {
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION_TPO);
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION_AUDIT);
+        syncRbacUi();
+      }
+
+      function loadDirectory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.DIRECTORY);
+          if (!raw) return { ...DEFAULT_DIRECTORY };
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_DIRECTORY, ...parsed };
+        } catch (err) {
+          return { ...DEFAULT_DIRECTORY };
+        }
+      }
+
+      function saveDirectory(dir) {
+        localStorage.setItem(STORAGE_KEYS.DIRECTORY, JSON.stringify(dir));
+        applyDirectoryToDom();
+      }
+
+      function applyDirectoryToDom() {
+        const d = loadDirectory();
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        const setMail = (id, mail) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = mail;
+            el.href = 'mailto:' + mail;
+          }
+        };
+        const setLink = (id, url, label) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.href = safeUrl(url);
+            if (label) el.textContent = label;
+          }
+        };
+
+        setText('headerPrincipalName', d.principalName);
+        setText('headerPrincipalPhone', 'Mobile: ' + d.principalPhone);
+        setMail('headerPrincipalEmail', d.principalEmail);
+        setText('headerTpoName', d.tpoName);
+        setText('headerTpoRole', d.tpoDesignation);
+        setText('headerTpoPhone', 'Mobile: ' + d.tpoPhone);
+        setText('headerTpoEmailNote', 'Email: ' + d.tpoEmailStatus);
+        setText('headerJointTpoName', d.jointTpoName);
+        setText('headerJointTpoRole', d.jointTpoDesignation);
+        setText('headerJointTpoPhone', 'Mobile: ' + d.jointTpoPhone);
+        setMail('headerCollegeEmail', d.collegeEmail);
+        setLink('headerCollegeWeb', d.collegeWeb, d.collegeWeb);
+        setLink('headerPlacementWeb', d.placementWeb);
+
+        setText('aboutPrincipalName', d.principalName);
+        setText('aboutPrincipalPhone', d.principalPhone);
+        setMail('aboutPrincipalEmail', d.principalEmail);
+        setText('aboutTpoName', d.tpoName);
+        setText('aboutTpoDesignation', d.tpoDesignation);
+        setText('aboutTpoPhone', d.tpoPhone);
+        setText('aboutTpoEmailNote', d.tpoEmailStatus);
+        setText('aboutJointTpoName', d.jointTpoName);
+        setText('aboutJointTpoDesignation', d.jointTpoDesignation);
+        setText('aboutJointTpoPhone', d.jointTpoPhone);
+        setMail('aboutCollegeEmail', d.collegeEmail);
+        setLink('aboutCollegeWeb', d.collegeWeb, d.collegeWeb);
+        setLink('aboutPlacementWeb', d.placementWeb, d.placementWeb);
+
+        setText('footerPrincipalName', d.principalName);
+        setText('footerPrincipalPhone', d.principalPhone);
+        setMail('footerPrincipalEmail', d.principalEmail);
+        setText('footerTpoName', d.tpoName);
+        setText('footerTpoPhone', d.tpoPhone);
+        setText('footerJointTpoName', d.jointTpoName);
+        setText('footerJointTpoPhone', d.jointTpoPhone);
+        setMail('footerCollegeEmail', d.collegeEmail);
+        setLink('footerCollegeWeb', d.collegeWeb);
+        setLink('footerPlacementWeb', d.placementWeb);
+
+        const f1 = document.getElementById('dirPrincipalName');
+        if (f1) {
+          f1.value = d.principalName;
+          document.getElementById('dirPrincipalPhone').value = d.principalPhone;
+          document.getElementById('dirPrincipalEmail').value = d.principalEmail;
+          document.getElementById('dirTpoName').value = d.tpoName;
+          document.getElementById('dirTpoDesignation').value = d.tpoDesignation;
+          document.getElementById('dirTpoPhone').value = d.tpoPhone;
+          document.getElementById('dirTpoEmailStatus').value = d.tpoEmailStatus;
+          document.getElementById('dirJointTpoName').value = d.jointTpoName;
+          document.getElementById('dirJointTpoDesignation').value = d.jointTpoDesignation;
+          document.getElementById('dirJointTpoPhone').value = d.jointTpoPhone;
+          document.getElementById('dirCollegeEmail').value = d.collegeEmail;
+          document.getElementById('dirCollegeWeb').value = d.collegeWeb;
+          document.getElementById('dirPlacementWeb').value = d.placementWeb;
+        }
+      }
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveRecords(records) {
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+      }
+
+      function showToast(message, type = 'info') {
+        const banner = document.getElementById('toastBanner');
+        const card = document.getElementById('toastCard');
+        const text = document.getElementById('toastMessage');
+        if (!banner || !card || !text) return;
+
+        text.textContent = message;
+        card.className = 'rounded-xl px-4 py-3 shadow-xl border text-xs sm:text-sm font-medium flex items-start justify-between gap-3 ';
+        if (type === 'success') {
+          card.className += 'bg-emerald-950 text-emerald-100 border-emerald-700';
+        } else if (type === 'error') {
+          card.className += 'bg-rose-950 text-rose-100 border-rose-700';
+        } else {
+          card.className += 'bg-navy-950 text-white border-navy-700';
+        }
+
+        banner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3600);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        const trimmed = String(url || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+      }
+
+      function switchTab(tabId) {
+        if (tabId === 'tab-recruiter' && !isTpoUnlocked()) {
+          openPasscodeModal('tpo', 'tab-recruiter');
+          return;
+        }
+        if (tabId === 'tab-audit' && !isAuditUnlocked()) {
+          openPasscodeModal('audit', 'tab-audit');
+          return;
+        }
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.id === tabId);
+        });
+
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-tab') === tabId;
+          if (isCurrent) {
+            btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-navy-950 shadow';
+          } else {
+            btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10';
+          }
+        });
+
+        if (tabId === 'tab-recruiter') {
+          renderRecruiterPortal();
+        } else if (tabId === 'tab-audit') {
+          renderAuditPortal();
+        }
+      }
+
+      function syncRbacUi() {
+        const tpoOpen = isTpoUnlocked();
+        const auditOpen = isAuditUnlocked();
+        const anyOpen = tpoOpen || auditOpen;
+
+        const badge = document.getElementById('rbacStatusBadge');
+        const dot = document.getElementById('rbacDot');
+        const label = document.getElementById('rbacLabel');
+        const lockBtn = document.getElementById('lockAllBtn');
+        const lockRecruiter = document.getElementById('lockIcon-recruiter');
+        const lockAudit = document.getElementById('lockIcon-audit');
+
+        const recruiterLocked = document.getElementById('recruiterLockedNotice');
+        const recruiterUnlocked = document.getElementById('recruiterUnlockedContent');
+        const auditLocked = document.getElementById('auditLockedNotice');
+        const auditUnlocked = document.getElementById('auditUnlockedContent');
+
+        if (anyOpen) {
+          badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-500/20 text-emerald-200 border-emerald-400/40 hover:bg-emerald-500/30';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          if (tpoOpen && auditOpen) {
+            label.textContent = 'TPO + Audit Unlocked';
+          } else if (tpoOpen) {
+            label.textContent = 'TPO / Admin Mode (Unlocked)';
+          } else {
+            label.textContent = 'Volunteer Audit Mode (Unlocked)';
+          }
+          lockBtn.classList.remove('hidden');
+        } else {
+          badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-amber-400/15 text-amber-200 border-amber-300/40 hover:bg-amber-400/25';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          label.textContent = 'Student View (Restricted)';
+          lockBtn.classList.add('hidden');
+        }
+
+        if (lockRecruiter) lockRecruiter.innerHTML = tpoOpen ? '&#128275;' : '&#128274;';
+        if (lockAudit) lockAudit.innerHTML = auditOpen ? '&#128275;' : '&#128274;';
+
+        if (tpoOpen) {
+          recruiterLocked.classList.add('hidden');
+          recruiterUnlocked.classList.remove('hidden');
+          renderRecruiterPortal();
+        } else {
+          recruiterLocked.classList.remove('hidden');
+          recruiterUnlocked.classList.add('hidden');
+        }
+
+        if (auditOpen) {
+          auditLocked.classList.add('hidden');
+          auditUnlocked.classList.remove('hidden');
+          renderAuditPortal();
+        } else {
+          auditLocked.classList.remove('hidden');
+          auditUnlocked.classList.add('hidden');
+        }
+
+        const activePanel = document.querySelector('.tab-panel.active');
+        if (activePanel) {
+          if (activePanel.id === 'tab-recruiter' && !tpoOpen) switchTab('tab-student');
+          if (activePanel.id === 'tab-audit' && !auditOpen) switchTab('tab-student');
+        }
+      }
+
+      function setModalRole(role) {
+        activeModalRole = role === 'audit' ? 'audit' : 'tpo';
+        const tpoBtn = document.getElementById('modalRoleTpoBtn');
+        const auditBtn = document.getElementById('modalRoleAuditBtn');
+        const title = document.getElementById('passcodeModalTitle');
+        const subtitle = document.getElementById('passcodeModalSubtitle');
+        const label = document.getElementById('rolePasscodeLabel');
+        const submitBtn = document.getElementById('unlockSubmitBtn');
+
+        if (activeModalRole === 'audit') {
+          auditBtn.className = 'py-2 px-3 rounded-lg bg-navy-900 text-white shadow-xs transition cursor-pointer';
+          tpoBtn.className = 'py-2 px-3 rounded-lg text-slate-700 hover:text-navy-950 transition cursor-pointer';
+          title.textContent = 'Volunteer Audit & Analytics Verification';
+          subtitle.textContent = 'Dedicated Volunteer Audit Access Key';
+          label.textContent = 'Enter Volunteer Audit Passcode';
+          submitBtn.textContent = 'Unlock Volunteer Audit';
+        } else {
+          tpoBtn.className = 'py-2 px-3 rounded-lg bg-navy-900 text-white shadow-xs transition cursor-pointer';
+          auditBtn.className = 'py-2 px-3 rounded-lg text-slate-700 hover:text-navy-950 transition cursor-pointer';
+          title.textContent = 'TPO / Admin Passcode Verification';
+          subtitle.textContent = 'Training & Placement Cell Drive Control';
+          label.textContent = 'Enter TPO / Admin Passcode';
+          submitBtn.textContent = 'Unlock TPO / Admin Mode';
+        }
+      }
+
+      function openPasscodeModal(role = 'tpo', targetTab = null) {
+        setModalRole(role);
+        pendingTargetTab = targetTab || (role === 'audit' ? 'tab-audit' : 'tab-recruiter');
+
+        const modal = document.getElementById('passcodeModal');
+        const input = document.getElementById('rolePasscodeInput');
+        const updateForm = document.getElementById('modalUpdatePasscodeForm');
+        if (updateForm) {
+          updateForm.classList.add('hidden');
+          updateForm.reset();
+        }
+        document.getElementById('unlockRoleForm').reset();
+        modal.classList.add('open');
+        setTimeout(() => input && input.focus(), 50);
+      }
+
+      function closePasscodeModal() {
+        document.getElementById('passcodeModal').classList.remove('open');
+      }
+
+      function populateFormForEdit(record) {
+        switchTab('tab-student');
+        document.getElementById('editingOriginalRoll').value = record.rollNo;
+        document.getElementById('editingRecordBadge').classList.remove('hidden');
+        document.getElementById('formHeadingTitle').textContent = 'Update Student Drive Profile & Application';
+
+        document.getElementById('fullName').value = record.fullName || '';
+        document.getElementById('rollNo').value = record.rollNo || '';
+        document.getElementById('branch').value = record.branch || 'B.Tech CSE (Cyber Security)';
+        document.getElementById('batchYear').value = record.batchYear || '2027';
+        document.getElementById('genderCategory').value = record.genderCategory || 'Prefer not to disclose';
+        document.getElementById('cgpa').value = record.cgpa ?? '';
+        document.getElementById('tenthPct').value = record.tenthPct ?? '';
+        document.getElementById('interPct').value = record.interPct ?? '';
+        document.getElementById('backlogs').value = record.backlogs ?? 0;
+        document.getElementById('phone').value = record.phone || '';
+        document.getElementById('email').value = record.email || '';
+        document.getElementById('resumeLink').value = record.resumeLink || '';
+        document.getElementById('linkedinUrl').value = record.linkedinUrl || '';
+        document.getElementById('githubUrl').value = record.githubUrl || '';
+        document.getElementById('portfolioUrl').value = record.portfolioUrl || '';
+        document.getElementById('skillsInput').value = record.skills || '';
+        document.getElementById('primaryDomain').value = record.primaryDomain || 'Cyber Security / SOC / VAPT';
+        document.getElementById('targetCompany').value = record.targetCompany || '';
+        document.getElementById('targetRole').value = record.targetRole || '';
+        document.getElementById('driveStatus').value = record.driveStatus || 'Ready to Apply';
+        document.getElementById('jdNotes').value = record.jdNotes || '';
+
+        document.getElementById('studentDriveForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetStudentForm() {
+        document.getElementById('studentDriveForm').reset();
+        document.getElementById('editingOriginalRoll').value = '';
+        document.getElementById('editingRecordBadge').classList.add('hidden');
+        document.getElementById('formHeadingTitle').textContent = 'Student Drive Profile & Application Form';
+        document.getElementById('backlogs').value = '0';
+      }
+
+      function handleStudentFormSubmit(e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const rollNo = document.getElementById('rollNo').value.trim().toUpperCase();
+        const branch = document.getElementById('branch').value.trim();
+        const batchYear = document.getElementById('batchYear').value.trim();
+        const genderCategory = document.getElementById('genderCategory').value.trim();
+        const cgpa = parseFloat(document.getElementById('cgpa').value);
+        const tenthPct = parseFloat(document.getElementById('tenthPct').value);
+        const interPct = parseFloat(document.getElementById('interPct').value);
+        const backlogs = parseInt(document.getElementById('backlogs').value, 10);
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const resumeLink = document.getElementById('resumeLink').value.trim();
+        const linkedinUrl = document.getElementById('linkedinUrl').value.trim();
+        const githubUrl = document.getElementById('githubUrl').value.trim();
+        const portfolioUrl = document.getElementById('portfolioUrl').value.trim();
+        const skills = document.getElementById('skillsInput').value.trim();
+        const primaryDomain = document.getElementById('primaryDomain').value.trim();
+        const targetCompany = document.getElementById('targetCompany').value.trim();
+        const targetRole = document.getElementById('targetRole').value.trim();
+        const driveStatus = document.getElementById('driveStatus').value.trim();
+        const jdNotes = document.getElementById('jdNotes').value.trim();
+        const editingOriginalRoll = document.getElementById('editingOriginalRoll').value.trim().toUpperCase();
+
+        if (!fullName || !rollNo || !phone || !email || !resumeLink || !linkedinUrl || !githubUrl || !skills || !targetCompany || !targetRole) {
+          showToast('Please fill all required (*) fields before submitting.', 'error');
+          return;
+        }
+
+        if (Number.isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+          showToast('Please enter a valid CGPA between 0 and 10.', 'error');
+          return;
+        }
+
+        if (Number.isNaN(tenthPct) || tenthPct < 0 || tenthPct > 100 || Number.isNaN(interPct) || interPct < 0 || interPct > 100) {
+          showToast('Please enter valid percentages between 0 and 100.', 'error');
+          return;
+        }
+
+        const records = loadRecords();
+        const existingIndex = records.findIndex(
+          (r) => r.rollNo.toUpperCase() === rollNo || (editingOriginalRoll && r.rollNo.toUpperCase() === editingOriginalRoll)
+        );
+        const existingRecord = existingIndex >= 0 ? records[existingIndex] : null;
+
+        const recordObj = {
+          fullName,
+          rollNo,
+          branch,
+          batchYear,
+          genderCategory,
+          cgpa: Number(cgpa.toFixed(2)),
+          tenthPct: Number(tenthPct.toFixed(2)),
+          interPct: Number(interPct.toFixed(2)),
+          backlogs: Number.isNaN(backlogs) ? 0 : Math.max(0, backlogs),
+          phone,
+          email,
+          resumeLink,
+          linkedinUrl,
+          githubUrl,
+          portfolioUrl,
+          skills,
+          primaryDomain,
+          targetCompany,
+          targetRole,
+          driveStatus,
+          jdNotes,
+          tpVerified: existingRecord ? Boolean(existingRecord.tpVerified) : false,
+          checklist: existingRecord && existingRecord.checklist ? existingRecord.checklist : {
+            resumeVerified: false,
+            githubPortfolio: false,
+            eligibilityCheck: false,
+            mockInterview: false
+          },
+          remarks: existingRecord ? (existingRecord.remarks || '') : '',
+          updatedAt: new Date().toISOString()
+        };
+
+        if (existingIndex >= 0) {
+          records[existingIndex] = recordObj;
+        } else {
+          records.unshift(recordObj);
+        }
+
+        saveRecords(records);
+        resetStudentForm();
+        showToast('Drive profile saved successfully for Roll No ' + rollNo + '.', 'success');
+
+        document.getElementById('lookupRollInput').value = rollNo;
+        renderSelfLookup(rollNo);
+
+        if (isTpoUnlocked()) renderRecruiterPortal();
+        if (isAuditUnlocked()) renderAuditPortal();
+      }
+
+      function renderSelfLookup(rawRoll) {
+        const container = document.getElementById('selfLookupResult');
+        const roll = String(rawRoll || '').trim().toUpperCase();
+        if (!roll) {
+          container.innerHTML = '<p class="text-xs text-slate-400 italic">Enter your exact Roll Number above to view your personal submission status.</p>';
+          return;
+        }
+
+        const records = loadRecords();
+        const match = records.find((r) => String(r.rollNo || '').trim().toUpperCase() === roll);
+
+        if (!match) {
+          container.innerHTML = `
+            <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900">
+              No record found for Roll Number <strong>${escapeHtml(roll)}</strong>. Submit the form above to register your drive profile.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-200">
+              <div>
+                <h4 class="text-sm sm:text-base font-bold text-navy-950">${escapeHtml(match.fullName)} <span class="text-xs font-mono text-slate-500">(${escapeHtml(match.rollNo)})</span></h4>
+                <p class="text-xs text-slate-600">${escapeHtml(match.branch)} &bull; Batch ${escapeHtml(match.batchYear)} &bull; CGPA: <strong>${escapeHtml(match.cgpa)}</strong> &bull; Backlogs: <strong>${escapeHtml(match.backlogs)}</strong></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-900 text-white">${escapeHtml(match.driveStatus)}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${match.tpVerified ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}">
+                  ${match.tpVerified ? 'T&P Verified' : 'Pending Verification'}
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+              <div><strong>Target Company:</strong> ${escapeHtml(match.targetCompany)}</div>
+              <div><strong>Target Role:</strong> ${escapeHtml(match.targetRole)}</div>
+              <div><strong>Domain:</strong> ${escapeHtml(match.primaryDomain)}</div>
+              <div><strong>Email:</strong> ${escapeHtml(match.email)}</div>
+            </div>
+
+            <div class="text-xs text-slate-700">
+              <strong>Skills:</strong> ${escapeHtml(match.skills)}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">
+              <a href="${escapeHtml(safeUrl(match.resumeLink))}" target="_blank" rel="noopener noreferrer" class="text-navy-800 hover:underline">Resume Link &rarr;</a>
+              <a href="${escapeHtml(safeUrl(match.linkedinUrl))}" target="_blank" rel="noopener noreferrer" class="text-navy-800 hover:underline">LinkedIn &rarr;</a>
+              <a href="${escapeHtml(safeUrl(match.githubUrl))}" target="_blank" rel="noopener noreferrer" class="text-navy-800 hover:underline">GitHub &rarr;</a>
+              <button type="button" id="editOwnRecordBtn" class="ml-auto px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold cursor-pointer">
+                Edit My Submission
+              </button>
+            </div>
+          </div>
+        `;
+
+        const editBtn = document.getElementById('editOwnRecordBtn');
+        if (editBtn) {
+          editBtn.addEventListener('click', () => populateFormForEdit(match));
+        }
+      }
+
+      function getFilteredRecords() {
+        const records = loadRecords();
+        const q = (document.getElementById('filterSearch')?.value || '').trim().toLowerCase();
+        const branch = (document.getElementById('filterBranch')?.value || '').trim();
+        const minCgpaRaw = document.getElementById('filterMinCgpa')?.value;
+        const maxBacklogsRaw = document.getElementById('filterMaxBacklogs')?.value;
+        const status = (document.getElementById('filterStatus')?.value || '').trim();
+
+        const minCgpa = minCgpaRaw !== '' && minCgpaRaw !== undefined ? parseFloat(minCgpaRaw) : null;
+        const maxBacklogs = maxBacklogsRaw !== '' && maxBacklogsRaw !== undefined ? parseInt(maxBacklogsRaw, 10) : null;
+
+        return records.filter((r) => {
+          if (branch && r.branch !== branch) return false;
+          if (status && r.driveStatus !== status) return false;
+          if (minCgpa !== null && !Number.isNaN(minCgpa) && Number(r.cgpa) < minCgpa) return false;
+          if (maxBacklogs !== null && !Number.isNaN(maxBacklogs) && Number(r.backlogs) > maxBacklogs) return false;
+          if (q) {
+            const hay = [
+              r.fullName,
+              r.rollNo,
+              r.branch,
+              r.targetCompany,
+              r.targetRole,
+              r.skills,
+              r.primaryDomain,
+              r.email
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderRecruiterPortal() {
+        if (!isTpoUnlocked()) return;
+
+        const allRecords = loadRecords();
+        const filtered = getFilteredRecords();
+
+        const totalCount = allRecords.length;
+        const shortlistedCount = allRecords.filter(
+          (r) => r.driveStatus === 'Shortlisted' || r.driveStatus === 'Selected / Offer'
+        ).length;
+        const verifiedCount = allRecords.filter((r) => Boolean(r.tpVerified)).length;
+        const avgCgpa = filtered.length
+          ? (filtered.reduce((acc, r) => acc + (Number(r.cgpa) || 0), 0) / filtered.length).toFixed(2)
+          : '0.00';
+
+        document.getElementById('kpiTotalStudents').textContent = String(totalCount);
+        document.getElementById('kpiShortlisted').textContent = String(shortlistedCount);
+        document.getElementById('kpiVerified').textContent = String(verifiedCount);
+        document.getElementById('kpiAvgCgpa').textContent = avgCgpa;
+
+        const tbody = document.getElementById('shortlistTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="px-4 py-8 text-center text-slate-500 text-xs sm:text-sm">
+                No student records match the active filter criteria.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((r) => `
+          <tr class="hover:bg-slate-50/80 align-top">
+            <td class="px-3.5 py-3">
+              <div class="font-bold text-navy-950">${escapeHtml(r.fullName)}</div>
+              <div class="text-xs font-mono text-slate-500">${escapeHtml(r.rollNo)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(r.email)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(r.phone)}</div>
+            </td>
+            <td class="px-3.5 py-3">
+              <div class="font-medium text-slate-800">${escapeHtml(r.branch)}</div>
+              <div class="text-xs text-slate-500">Batch ${escapeHtml(r.batchYear)} &bull; ${escapeHtml(r.primaryDomain)}</div>
+            </td>
+            <td class="px-3.5 py-3 whitespace-nowrap">
+              <div class="font-bold text-navy-900">CGPA: ${escapeHtml(r.cgpa)}</div>
+              <div class="text-xs text-slate-500">10th: ${escapeHtml(r.tenthPct)}% &bull; 12th/Dip: ${escapeHtml(r.interPct)}%</div>
+              <div class="text-xs ${Number(r.backlogs) === 0 ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">
+                Backlogs: ${escapeHtml(r.backlogs)}
+              </div>
+            </td>
+            <td class="px-3.5 py-3">
+              <div class="font-semibold text-slate-900">${escapeHtml(r.targetCompany)}</div>
+              <div class="text-xs text-slate-600">${escapeHtml(r.targetRole)}</div>
+            </td>
+            <td class="px-3.5 py-3 max-w-xs">
+              <div class="flex flex-wrap gap-2 text-xs font-semibold mb-1">
+                <a href="${escapeHtml(safeUrl(r.resumeLink))}" target="_blank" rel="noopener noreferrer" class="text-navy-800 hover:underline">Resume</a>
+                <a href="${escapeHtml(safeUrl(r.linkedinUrl))}" target="_blank" rel="noopener noreferrer" class="text-navy-800 hover:underline">LinkedIn</a>
+                <a href="${escapeHtml(safeUrl(r.githubUrl))}" target="_blank" rel="noopener noreferrer" class="text-navy-800 hover:underline">GitHub</a>
+              </div>
+              <div class="text-xs text-slate-600 break-words">${escapeHtml(r.skills)}</div>
+            </td>
+            <td class="px-3.5 py-3 whitespace-nowrap">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-navy-900 text-white mb-1">${escapeHtml(r.driveStatus)}</span>
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ${r.tpVerified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${r.tpVerified ? 'Verified' : 'Unverified'}
+                </span>
+              </div>
+            </td>
+            <td class="px-3.5 py-3 text-right whitespace-nowrap no-print">
+              <div class="inline-flex flex-col sm:flex-row gap-1.5">
+                <button
+                  type="button"
+                  data-audit-roll="${escapeHtml(r.rollNo)}"
+                  class="audit-record-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy-900 hover:bg-navy-800 text-white cursor-pointer">
+                  Audit
+                </button>
+                <button
+                  type="button"
+                  data-delete-roll="${escapeHtml(r.rollNo)}"
+                  class="delete-record-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.audit-record-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openAuditDrawer(btn.getAttribute('data-audit-roll')));
+        });
+
+        tbody.querySelectorAll('.delete-record-btn').forEach((btn) => {
+          btn.addEventListener('click', () => deleteRecordByRoll(btn.getAttribute('data-delete-roll')));
+        });
+      }
+
+      function deleteRecordByRoll(rollNo) {
+        if (!isTpoUnlocked()) {
+          openPasscodeModal('tpo', 'tab-recruiter');
+          return;
+        }
+        const target = String(rollNo || '').trim().toUpperCase();
+        const updated = loadRecords().filter((r) => String(r.rollNo || '').trim().toUpperCase() !== target);
+        saveRecords(updated);
+        showToast('Removed record for Roll No ' + target + '.', 'success');
+        renderRecruiterPortal();
+        if (isAuditUnlocked()) renderAuditPortal();
+      }
+
+      function openAuditDrawer(rollNo) {
+        if (!isTpoUnlocked() && !isAuditUnlocked()) {
+          openPasscodeModal('audit', 'tab-audit');
+          return;
+        }
+        const target = String(rollNo || '').trim().toUpperCase();
+        const record = loadRecords().find((r) => String(r.rollNo || '').trim().toUpperCase() === target);
+        if (!record) return;
+
+        document.getElementById('auditRollNoInput').value = record.rollNo;
+        document.getElementById('auditDrawerSubtitle').textContent = `${record.fullName} (${record.rollNo}) • ${record.branch}`;
+        document.getElementById('chkResumeVerified').checked = Boolean(record.checklist?.resumeVerified);
+        document.getElementById('chkGithubPortfolio').checked = Boolean(record.checklist?.githubPortfolio);
+        document.getElementById('chkEligibilityCheck').checked = Boolean(record.checklist?.eligibilityCheck);
+        document.getElementById('chkMockInterview').checked = Boolean(record.checklist?.mockInterview);
+        document.getElementById('auditDriveStatus').value = record.driveStatus || 'Ready to Apply';
+        document.getElementById('auditTpVerified').checked = Boolean(record.tpVerified);
+        document.getElementById('auditRemarks').value = record.remarks || '';
+
+        document.getElementById('auditDrawer').classList.add('open');
+      }
+
+      function closeAuditDrawer() {
+        document.getElementById('auditDrawer').classList.remove('open');
+      }
+
+      function saveAuditDrawer() {
+        if (!isTpoUnlocked() && !isAuditUnlocked()) return;
+        const target = document.getElementById('auditRollNoInput').value.trim().toUpperCase();
+        const records = loadRecords();
+        const idx = records.findIndex((r) => String(r.rollNo || '').trim().toUpperCase() === target);
+        if (idx < 0) return;
+
+        records[idx].checklist = {
+          resumeVerified: document.getElementById('chkResumeVerified').checked,
+          githubPortfolio: document.getElementById('chkGithubPortfolio').checked,
+          eligibilityCheck: document.getElementById('chkEligibilityCheck').checked,
+          mockInterview: document.getElementById('chkMockInterview').checked
+        };
+        records[idx].driveStatus = document.getElementById('auditDriveStatus').value;
+        records[idx].tpVerified = document.getElementById('auditTpVerified').checked;
+        records[idx].remarks = document.getElementById('auditRemarks').value.trim();
+        records[idx].updatedAt = new Date().toISOString();
+
+        saveRecords(records);
+        closeAuditDrawer();
+        showToast('Volunteer audit updated for ' + target + '.', 'success');
+        if (isTpoUnlocked()) renderRecruiterPortal();
+        if (isAuditUnlocked()) renderAuditPortal();
+      }
+
+      function renderAuditPortal() {
+        if (!isAuditUnlocked()) return;
+        const records = loadRecords();
+
+        const branchCounts = {};
+        const domainCounts = {};
+        let verifiedCount = 0;
+
+        records.forEach((r) => {
+          branchCounts[r.branch] = (branchCounts[r.branch] || 0) + 1;
+          domainCounts[r.primaryDomain] = (domainCounts[r.primaryDomain] || 0) + 1;
+          if (r.tpVerified) verifiedCount += 1;
+        });
+
+        const branchList = document.getElementById('branchAnalyticsList');
+        const branchEntries = Object.entries(branchCounts);
+        branchList.innerHTML = branchEntries.length
+          ? branchEntries.map(([b, count]) => `
+              <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="font-medium text-slate-800">${escapeHtml(b)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-900 text-white">${count}</span>
+              </div>
+            `).join('')
+          : '<p class="text-slate-400 italic">No student records yet.</p>';
+
+        const domainList = document.getElementById('domainAnalyticsList');
+        const domainEntries = Object.entries(domainCounts);
+        domainList.innerHTML = `
+          <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <span class="font-semibold">T&amp;P Verified Profiles</span>
+            <span class="font-bold">${verifiedCount} / ${records.length}</span>
+          </div>
+          ${domainEntries.map(([d, count]) => `
+            <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="font-medium text-slate-800">${escapeHtml(d)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-white">${count}</span>
+            </div>
+          `).join('')}
+        `;
+
+        const savedFirebase = localStorage.getItem(STORAGE_KEYS.FIREBASE_CFG) || '';
+        const fbInput = document.getElementById('firebaseConfigInput');
+        if (fbInput && document.activeElement !== fbInput) {
+          fbInput.value = savedFirebase;
+        }
+      }
+
+      function exportFilteredCsv() {
+        if (!isTpoUnlocked()) {
+          openPasscodeModal('tpo', 'tab-recruiter');
+          return;
+        }
+        const rows = getFilteredRecords();
+        if (!rows.length) {
+          showToast('No filtered records available to export.', 'error');
+          return;
+        }
+
+        const headers = [
+          'Full Name', 'Roll No', 'Branch', 'Batch', 'CGPA', '10th %', '12th/Dip %',
+          'Backlogs', 'Phone', 'Email', 'Resume Link', 'LinkedIn', 'GitHub',
+          'Portfolio', 'Skills', 'Primary Domain', 'Target Company', 'Target Role',
+          'Drive Status', 'T&P Verified', 'Remarks'
+        ];
+
+        const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const csvLines = [
+          headers.map(csvEscape).join(','),
+          ...rows.map((r) => [
+            r.fullName, r.rollNo, r.branch, r.batchYear, r.cgpa, r.tenthPct, r.interPct,
+            r.backlogs, r.phone, r.email, r.resumeLink, r.linkedinUrl, r.githubUrl,
+            r.portfolioUrl, r.skills, r.primaryDomain, r.targetCompany, r.targetRole,
+            r.driveStatus, r.tpVerified ? 'Yes' : 'No', r.remarks
+          ].map(csvEscape).join(','))
+        ];
+
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dce-darbhanga-tpo-shortlist.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported ' + rows.length + ' student records to CSV.', 'success');
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg, 'success'))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg, 'success');
+      }
+
+      function processRolePasscodeUpdate(role, currentVal, newVal, confirmVal) {
+        const active = getRolePasscode(role);
+        if (currentVal !== active) {
+          showToast('Current passcode verification failed.', 'error');
+          return false;
+        }
+        if (!newVal || newVal.trim().length < 6) {
+          showToast('New passcode must be at least 6 characters long.', 'error');
+          return false;
+        }
+        if (newVal !== confirmVal) {
+          showToast('New passcode and confirmation do not match.', 'error');
+          return false;
+        }
+        setRolePasscode(role, newVal);
+        const roleLabel = role === 'audit' ? 'Volunteer Audit' : 'TPO / Admin';
+        showToast(roleLabel + ' persistent passcode updated successfully.', 'success');
+        return true;
+      }
+
+      function processRolePasscodeReset(role, verifyVal) {
+        const active = getRolePasscode(role);
+        if (verifyVal !== active) {
+          showToast('Current passcode verification failed. Reset aborted.', 'error');
+          return false;
+        }
+        setRolePasscode(role, DEFAULT_PASSCODES[role]);
+        const roleLabel = role === 'audit' ? 'Volunteer Audit' : 'TPO / Admin';
+        showToast(roleLabel + ' default persistent passcode restored.', 'success');
+        return true;
+      }
+
+      function initEvents() {
+        ensurePersistentPasscodes();
+        applyDirectoryToDom();
+
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        document.getElementById('rbacStatusBadge').addEventListener('click', () => {
+          if (!isTpoUnlocked()) {
+            openPasscodeModal('tpo', 'tab-recruiter');
+          } else if (!isAuditUnlocked()) {
+            openPasscodeModal('audit', 'tab-audit');
+          } else {
+            switchTab('tab-audit');
+          }
+        });
+
+        document.getElementById('openTpoLoginHeroBtn').addEventListener('click', () => {
+          openPasscodeModal('tpo', 'tab-recruiter');
+        });
+
+        document.getElementById('openAuditLoginHeroBtn').addEventListener('click', () => {
+          openPasscodeModal('audit', 'tab-audit');
+        });
+
+        document.querySelectorAll('[data-open-role]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const role = btn.getAttribute('data-open-role') || 'tpo';
+            const tab = btn.getAttribute('data-target-tab') || (role === 'audit' ? 'tab-audit' : 'tab-recruiter');
+            openPasscodeModal(role, tab);
+          });
+        });
+
+        document.getElementById('lockAllBtn').addEventListener('click', () => {
+          lockAllRoles();
+          showToast('Switched back to Student View (Restricted).', 'info');
+        });
+
+        document.getElementById('modalRoleTpoBtn').addEventListener('click', () => {
+          setModalRole('tpo');
+          pendingTargetTab = 'tab-recruiter';
+        });
+
+        document.getElementById('modalRoleAuditBtn').addEventListener('click', () => {
+          setModalRole('audit');
+          pendingTargetTab = 'tab-audit';
+        });
+
+        document.getElementById('closePasscodeModalBtn').addEventListener('click', closePasscodeModal);
+        document.getElementById('passcodeModal').addEventListener('click', (e) => {
+          if (e.target.id === 'passcodeModal') closePasscodeModal();
+        });
+
+        document.getElementById('unlockRoleForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('rolePasscodeInput').value;
+          if (entered === getRolePasscode(activeModalRole)) {
+            setRoleUnlocked(activeModalRole, true);
+            closePasscodeModal();
+            switchTab(pendingTargetTab || (activeModalRole === 'audit' ? 'tab-audit' : 'tab-recruiter'));
+            const msg = activeModalRole === 'audit'
+              ? 'Volunteer Audit & Analytics unlocked.'
+              : 'TPO / Admin Mode unlocked.';
+            showToast(msg, 'success');
+          } else {
+            showToast('Invalid passcode. Access denied.', 'error');
+          }
+        });
+
+        document.getElementById('toggleModalUpdatePasscodeBtn').addEventListener('click', () => {
+          document.getElementById('modalUpdatePasscodeForm').classList.toggle('hidden');
+        });
+
+        document.getElementById('modalUpdatePasscodeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cur = document.getElementById('modalCurrentPasscode').value;
+          const nw = document.getElementById('modalNewPasscode').value;
+          const cf = document.getElementById('modalConfirmPasscode').value;
+          if (processRolePasscodeUpdate(activeModalRole, cur, nw, cf)) {
+            e.target.reset();
+            e.target.classList.add('hidden');
+          }
+        });
+
+        // TPO Passcode Forms in Tab 2
+        document.getElementById('tpoChangePasscodeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cur = document.getElementById('tpoCurrentPasscode').value;
+          const nw = document.getElementById('tpoNewPasscode').value;
+          const cf = document.getElementById('tpoConfirmPasscode').value;
+          if (processRolePasscodeUpdate('tpo', cur, nw, cf)) {
+            e.target.reset();
+          }
+        });
+
+        document.getElementById('tpoResetPasscodeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = document.getElementById('tpoResetVerifyPasscode').value;
+          if (processRolePasscodeReset('tpo', v)) {
+            e.target.reset();
+          }
+        });
+
+        // Audit Passcode Forms in Tab 3
+        document.getElementById('auditChangePasscodeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cur = document.getElementById('auditCurrentPasscode').value;
+          const nw = document.getElementById('auditNewPasscode').value;
+          const cf = document.getElementById('auditConfirmPasscode').value;
+          if (processRolePasscodeUpdate('audit', cur, nw, cf)) {
+            e.target.reset();
+          }
+        });
+
+        document.getElementById('auditResetPasscodeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = document.getElementById('auditResetVerifyPasscode').value;
+          if (processRolePasscodeReset('audit', v)) {
+            e.target.reset();
+          }
+        });
+
+        // Directory Settings Form in Tab 3
+        document.getElementById('directorySettingsForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAuditUnlocked()) return;
+          saveDirectory({
+            principalName: document.getElementById('dirPrincipalName').value.trim() || DEFAULT_DIRECTORY.principalName,
+            principalPhone: document.getElementById('dirPrincipalPhone').value.trim() || DEFAULT_DIRECTORY.principalPhone,
+            principalEmail: document.getElementById('dirPrincipalEmail').value.trim() || DEFAULT_DIRECTORY.principalEmail,
+            tpoName: document.getElementById('dirTpoName').value.trim() || DEFAULT_DIRECTORY.tpoName,
+            tpoDesignation: document.getElementById('dirTpoDesignation').value.trim() || DEFAULT_DIRECTORY.tpoDesignation,
+            tpoPhone: document.getElementById('dirTpoPhone').value.trim() || DEFAULT_DIRECTORY.tpoPhone,
+            tpoEmailStatus: document.getElementById('dirTpoEmailStatus').value.trim() || DEFAULT_DIRECTORY.tpoEmailStatus,
+            jointTpoName: document.getElementById('dirJointTpoName').value.trim() || DEFAULT_DIRECTORY.jointTpoName,
+            jointTpoDesignation: document.getElementById('dirJointTpoDesignation').value.trim() || DEFAULT_DIRECTORY.jointTpoDesignation,
+            jointTpoPhone: document.getElementById('dirJointTpoPhone').value.trim() || DEFAULT_DIRECTORY.jointTpoPhone,
+            collegeEmail: document.getElementById('dirCollegeEmail').value.trim() || DEFAULT_DIRECTORY.collegeEmail,
+            collegeWeb: document.getElementById('dirCollegeWeb').value.trim() || DEFAULT_DIRECTORY.collegeWeb,
+            placementWeb: document.getElementById('dirPlacementWeb').value.trim() || DEFAULT_DIRECTORY.placementWeb
+          });
+          showToast('DCE Darbhanga official directory updated.', 'success');
+        });
+
+        document.getElementById('resetDirectoryBtn').addEventListener('click', () => {
+          if (!isAuditUnlocked()) return;
+          saveDirectory({ ...DEFAULT_DIRECTORY });
+          showToast('Restored default DCE Darbhanga official contacts.', 'info');
+        });
+
+        document.getElementById('studentDriveForm').addEventListener('submit', handleStudentFormSubmit);
+        document.getElementById('resetFormBtn').addEventListener('click', resetStudentForm);
+
+        document.getElementById('selfLookupForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          renderSelfLookup(document.getElementById('lookupRollInput').value);
+        });
+
+        document.getElementById('clearLookupBtn').addEventListener('click', () => {
+          document.getElementById('lookupRollInput').value = '';
+          renderSelfLookup('');
+        });
+
+        ['filterSearch', 'filterBranch', 'filterMinCgpa', 'filterMaxBacklogs', 'filterStatus'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', renderRecruiterPortal);
+            el.addEventListener('change', renderRecruiterPortal);
+          }
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          document.getElementById('filterSearch').value = '';
+          document.getElementById('filterBranch').value = '';
+          document.getElementById('filterMinCgpa').value = '';
+          document.getElementById('filterMaxBacklogs').value = '';
+          document.getElementById('filterStatus').value = '';
+          renderRecruiterPortal();
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportFilteredCsv);
+
+        document.getElementById('copyEmailsBtn').addEventListener('click', () => {
+          const rows = getFilteredRecords();
+          if (!rows.length) {
+            showToast('No student emails in current filter.', 'error');
+            return;
+          }
+          const emails = [...new Set(rows.map((r) => r.email).filter(Boolean))].join(', ');
+          copyTextToClipboard(emails, 'Copied ' + rows.length + ' candidate email(s).');
+        });
+
+        document.getElementById('copyResumeSummaryBtn').addEventListener('click', () => {
+          const rows = getFilteredRecords();
+          if (!rows.length) {
+            showToast('No records in current filter.', 'error');
+            return;
+          }
+          const summary = rows.map((r, i) =>
+            `${i + 1}. ${r.fullName} (${r.rollNo}) | ${r.branch} | CGPA: ${r.cgpa} | ${r.targetCompany} - ${r.targetRole} | Resume: ${r.resumeLink} | GitHub: ${r.githubUrl}`
+          ).join('\n');
+          copyTextToClipboard(summary, 'Copied resume & profile summary for ' + rows.length + ' candidate(s).');
+        });
+
+        document.getElementById('closeAuditDrawerBtn').addEventListener('click', closeAuditDrawer);
+        document.getElementById('cancelAuditDrawerBtn').addEventListener('click', closeAuditDrawer);
+        document.getElementById('saveAuditDrawerBtn').addEventListener('click', saveAuditDrawer);
+        document.getElementById('auditDrawer').addEventListener('click', (e) => {
+          if (e.target.id === 'auditDrawer') closeAuditDrawer();
+        });
+
+        document.getElementById('loadSampleDataBtn').addEventListener('click', () => {
+          const current = loadRecords();
+          const merged = [...current];
+          SAMPLE_RECORDS.forEach((sample) => {
+            if (!merged.some((r) => String(r.rollNo || '').toUpperCase() === sample.rollNo.toUpperCase())) {
+              merged.push(sample);
+            }
+          });
+          saveRecords(merged);
+          showToast('Sample student records loaded.', 'success');
+          if (isTpoUnlocked()) renderRecruiterPortal();
+          if (isAuditUnlocked()) renderAuditPortal();
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            portal: 'DCE Darbhanga Training & Placement Cell',
+            directory: loadDirectory(),
+            records: loadRecords()
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'dce-tp-portal-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('JSON backup downloaded.', 'success');
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(String(ev.target.result || '{}'));
+              const importedList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+              if (!importedList) {
+                showToast('Invalid JSON backup format.', 'error');
+                return;
+              }
+              saveRecords(importedList);
+              if (parsed.directory && typeof parsed.directory === 'object') {
+                saveDirectory({ ...DEFAULT_DIRECTORY, ...parsed.directory });
+              }
+              showToast('Restored ' + importedList.length + ' student record(s) from JSON.', 'success');
+              if (isTpoUnlocked()) renderRecruiterPortal();
+              if (isAuditUnlocked()) renderAuditPortal();
+            } catch (err) {
+              showToast('Could not parse JSON file.', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('saveFirebaseConfigBtn').addEventListener('click', () => {
+          const cfgText = document.getElementById('firebaseConfigInput').value.trim();
+          const modeText = document.getElementById('storageModeText');
+          if (!cfgText) {
+            localStorage.removeItem(STORAGE_KEYS.FIREBASE_CFG);
+            if (modeText) modeText.textContent = 'Local / Instant Mode';
+            showToast('Using Local / Instant Storage mode.', 'info');
+            return;
+          }
+          try {
+            JSON.parse(cfgText);
+            localStorage.setItem(STORAGE_KEYS.FIREBASE_CFG, cfgText);
+            if (modeText) modeText.textContent = 'Firebase Config Saved (Local Fallback Active)';
+            showToast('Firebase configuration saved locally.', 'success');
+          } catch (err) {
+            showToast('Please enter valid JSON for Firebase config or leave blank.', 'error');
+          }
+        });
+
+        document.getElementById('clearAllRecordsBtn').addEventListener('click', () => {
+          if (!isAuditUnlocked()) return;
+          saveRecords([]);
+          if (isTpoUnlocked()) renderRecruiterPortal();
+          renderAuditPortal();
+          renderSelfLookup(document.getElementById('lookupRollInput').value);
+          showToast('All student records cleared.', 'info');
+        });
+
+        document.getElementById('toastCloseBtn').addEventListener('click', () => {
+          document.getElementById('toastBanner').classList.add('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closePasscodeModal();
+            closeAuditDrawer();
+          }
+        });
+
+        syncRbacUi();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEvents);
+      } else {
+        initEvents();
+      }
+    })();
+  </script>
+</body>
+</html>
